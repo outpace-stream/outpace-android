@@ -412,4 +412,12 @@
     <string name="settings_update_you_have_checked">You have %1$s. Checked %2$s.</string>
     <string name="settings_update_check_short">Check</string>
     <string name="settings_update_just_now">just now</string>
+    <string name="settings_relay">Descriptor relay</string>
+    <string name="settings_relay_off">Off</string>
+    <string name="settings_relay_address">Relay URL</string>
+    <string name="settings_relay_token">Bearer token (optional)</string>
+    <string name="settings_relay_help">The relay receives stream lookups and can decide which stream a content ID opens. Use a relay you trust.</string>
+    <string name="settings_relay_remove">Remove</string>
+    <string name="settings_relay_address_invalid">Enter an HTTPS URL or a loopback HTTP URL, without a username, query or fragment.</string>
+    <string name="settings_relay_token_invalid">Enter a valid bearer token of 16 to 512 characters.</string>
 </resources>

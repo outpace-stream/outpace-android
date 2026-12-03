@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp"
+        android:paddingTop="12dp">
+        <EditText android:id="@+id/relay_address" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/settings_relay_address"
+            android:inputType="textUri|textNoSuggestions" android:maxLines="1"
+            android:importantForAutofill="no" android:imeOptions="actionNext" />
+        <EditText android:id="@+id/relay_token" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:hint="@string/settings_relay_token" android:inputType="textPassword"
+            android:maxLines="1" android:saveEnabled="false" android:importantForAutofill="no"
+            android:imeOptions="actionDone" />
+        <TextView style="@style/Text.Muted" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:text="@string/settings_relay_help" />
+    </LinearLayout>
+</ScrollView>

@@ -73,6 +73,7 @@ class EngineSections(private val host: MainActivity, private val root: View) {
     private val rows = SettingRows(host) { host.renderCurrent() }
     private val proxySection = find<View>(R.id.proxy_section)
     private lateinit var proxy: ProxySettings
+    private lateinit var descriptorRelay: DescriptorRelaySettings
 
     /** Whether the local version shown takes the proxy variables; set on every render. */
     private var proxySupported = false
@@ -137,6 +138,10 @@ class EngineSections(private val host: MainActivity, private val root: View) {
             prefs.settings = prefs.settings.copy(cast = v)
             if (v && !prefs.settings.lan) CastSetup.confirmLan(host) { rows.refresh(); host.renderCurrent() }
         }
+        descriptorRelay = DescriptorRelaySettings(
+            host,
+            rows.row(network, R.string.settings_relay, R.string.settings_relay_off),
+        )
         rows.engineToggle(peers, R.string.settings_seeding, R.string.settings_seeding_summary, { it.seeding }) { s, v -> s.copy(seeding = v) }
         rows.engineChoice(
             peers, R.string.settings_upload_limit, R.string.settings_upload_limit_summary,
@@ -171,6 +176,7 @@ class EngineSections(private val host: MainActivity, private val root: View) {
     fun onShown() {
         rows.refresh()
         proxy.refresh()
+        descriptorRelay.refresh()
         // refresh() re-enables locked rows' switches; a disabled section must stay disabled.
         localEnabled = null
     }
@@ -331,6 +337,7 @@ class EngineSections(private val host: MainActivity, private val root: View) {
             if (enabled) rows.applyLocks()
         }
         proxySection.visibility = if (supported) View.VISIBLE else View.GONE
+        descriptorRelay.setSupported(version != null && EngineSettings.resolverSupported(version))
         // Only this device's session describes the local engine; a remote session is another engine.
         val s = if (enabled) EngineController.state else EngineState.Stopped
         val shown = (if (enabled) EngineController.runningVersion else null) ?: version

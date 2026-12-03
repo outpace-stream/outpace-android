@@ -410,4 +410,12 @@
     <string name="settings_update_you_have_checked">Tienes la %1$s. Comprobado %2$s.</string>
     <string name="settings_update_check_short">Comprobar</string>
     <string name="settings_update_just_now">hace un momento</string>
+    <string name="settings_relay">Relé de descriptores</string>
+    <string name="settings_relay_off">Desactivado</string>
+    <string name="settings_relay_address">URL del relé</string>
+    <string name="settings_relay_token">Token de acceso (opcional)</string>
+    <string name="settings_relay_help">El relé recibe las consultas de streams y puede decidir qué stream abre un ID de contenido. Usa un relé de confianza.</string>
+    <string name="settings_relay_remove">Quitar</string>
+    <string name="settings_relay_address_invalid">Introduce una URL HTTPS o una URL HTTP de bucle local, sin usuario, consulta ni fragmento.</string>
+    <string name="settings_relay_token_invalid">Introduce un token de acceso válido de entre 16 y 512 caracteres.</string>
 </resources>

@@ -410,4 +410,12 @@
     <string name="settings_update_you_have_checked">Hai la %1$s. Controllato %2$s.</string>
     <string name="settings_update_check_short">Controlla</string>
     <string name="settings_update_just_now">poco fa</string>
+    <string name="settings_relay">Relay dei descrittori</string>
+    <string name="settings_relay_off">Disattivato</string>
+    <string name="settings_relay_address">URL del relay</string>
+    <string name="settings_relay_token">Token Bearer (facoltativo)</string>
+    <string name="settings_relay_help">Il relay riceve le richieste dei flussi e può decidere quale flusso apre un ID contenuto. Usa un relay di cui ti fidi.</string>
+    <string name="settings_relay_remove">Rimuovi</string>
+    <string name="settings_relay_address_invalid">Inserisci un URL HTTPS o HTTP di loopback, senza nome utente, query o frammento.</string>
+    <string name="settings_relay_token_invalid">Inserisci un token Bearer valido da 16 a 512 caratteri.</string>
 </resources>

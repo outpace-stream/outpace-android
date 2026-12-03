@@ -381,6 +381,7 @@ default. **Start on boot** and **Stop when idle** are further down Settings, und
 | Inbound upload limit | Normal | [`OUTPACE_MAX_UNCHOKED`](https://github.com/outpace-stream/outpace-engine/wiki/Configuration#seeding-and-inbound-peers), `OUTPACE_MAX_INBOUND` and `OUTPACE_MAX_INBOUND_PER_STREAM`: Low sets `2`, `16` and `4`; Minimal sets `0`, `4` and `2`. The engine always keeps one rotating optimistic upload slot per stream on top. Uploads to peers this device connected to (reciprocal seeding) are not counted; turn off **Seeding** to stop all uploads. Normal leaves the engine defaults. |
 | SOCKS5 proxy | Off | [`OUTPACE_PROXY_MODE`](https://github.com/outpace-stream/outpace-engine/wiki/Outbound-Proxy): Always sets `on`, Only when no peers sets `fallback`, Off sets nothing. Engine 1.2.0 and later; see [Proxy](#proxy). |
 | Proxy server | Not set | [`OUTPACE_PROXY`](https://github.com/outpace-stream/outpace-engine/wiki/Outbound-Proxy) to `socks5://[user:password@]host:port`, set only while the proxy is not Off. |
+| Descriptor relay | Off | [`OUTPACE_RESOLVERS`](https://github.com/outpace-stream/outpace-engine/wiki/Resolvers) on engine 1.5.0 or later. See [Descriptor relay](#descriptor-relay). |
 | Accept inbound peers | On | [`OUTPACE_ENABLE_INBOUND`](https://github.com/outpace-stream/outpace-engine/wiki/Seeding-and-Peers). Sent as `false` while the proxy is Always. |
 | Router port mapping | Off | [`OUTPACE_ENABLE_PORT_MAPPING`](https://github.com/outpace-stream/outpace-engine/wiki/NAT-and-Port-Mapping). Sent as `false` while the proxy is Always. |
 | Peer port | 8621 | [`OUTPACE_PEER_LISTEN`](https://github.com/outpace-stream/outpace-engine/wiki/NAT-and-Port-Mapping) to `0.0.0.0:<port>`, set only when changed. It is also the announced and router-mapped port. It must differ from the HTTP port and from `1935`, the engine's RTMP port. |
@@ -424,6 +425,18 @@ goes through the proxy.
 The password is stored only in the app's private preferences, which are excluded from backups.
 The app never writes it to **Logs**, and the engine leaves it out of its own log lines. Changes
 apply on the next engine start, through the usual **Restart** banner.
+
+### Descriptor relay
+
+In **Settings > Local engine > Network**, open **Descriptor relay** and enter the URL of a relay
+you run or trust, with its bearer token if required. The engine can use the relay to look up
+stream descriptors when its catalog cannot answer. The relay sees the lookups it receives, and
+the engine trusts it to resolve content IDs. Use HTTPS for a relay on another device. Plain
+HTTP works for loopback addresses on this device.
+
+The token stays in the app's private settings and is passed to the engine separately from the
+URL. Restart the engine to apply a saved change. **Remove** clears both the URL and the token.
+For a remote playback engine, configure the relay on the device running that engine.
 
 ## Languages
 
