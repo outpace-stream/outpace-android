@@ -402,4 +402,12 @@
     <string name="settings_update_you_have_checked">Sizdeki sürüm: %1$s. Son denetim: %2$s.</string>
     <string name="settings_update_check_short">Denetle</string>
     <string name="settings_update_just_now">az önce</string>
+    <string name="settings_relay">Tanımlayıcı aktarıcısı</string>
+    <string name="settings_relay_off">Kapalı</string>
+    <string name="settings_relay_address">Aktarıcı URL adresi</string>
+    <string name="settings_relay_token">Erişim belirteci (isteğe bağlı)</string>
+    <string name="settings_relay_help">Aktarıcı, yayın sorgularını alır ve bir içerik kimliğinin hangi yayını açacağını belirleyebilir. Güvendiğiniz bir aktarıcı kullanın.</string>
+    <string name="settings_relay_remove">Kaldır</string>
+    <string name="settings_relay_address_invalid">Kullanıcı adı, sorgu veya parça içermeyen bir HTTPS URL adresi ya da yerel geri döngü HTTP adresi girin.</string>
+    <string name="settings_relay_token_invalid">16 ile 512 karakter arasında geçerli bir erişim belirteci girin.</string>
 </resources>

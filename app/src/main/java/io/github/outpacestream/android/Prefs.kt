@@ -2,6 +2,7 @@ package io.github.outpacestream.android
 
 import android.content.Context
 import android.content.SharedPreferences
+import io.github.outpacestream.android.core.DescriptorRelay
 import io.github.outpacestream.android.core.EngineSettings
 import io.github.outpacestream.android.core.HlsStart
 import io.github.outpacestream.android.core.ProxyMode
@@ -42,6 +43,7 @@ class Prefs(context: Context) {
             proxyMode = ProxyMode.fromKey(sp.getString("proxy_mode", null)),
             proxy = storedProxy(),
             cast = sp.getBoolean("cast", false),
+            descriptorRelay = storedDescriptorRelay(),
         )
         set(s) = sp.edit()
             .putBoolean("lan", s.lan).putInt("port", s.port).putBoolean("seeding", s.seeding)
@@ -52,7 +54,17 @@ class Prefs(context: Context) {
             .putString("upload_limit", s.uploadLimit.key).putInt("peer_port", s.peerPort)
             .putBoolean("acestream_identity", s.acestreamIdentity)
             .putString("proxy_mode", s.proxyMode.key).also { putProxy(it, s.proxy) }
-            .putBoolean("cast", s.cast).apply()
+            .putBoolean("cast", s.cast)
+            .putString("descriptor_relay", s.descriptorRelay?.let {
+                JSONObject().put("url", it.url).put("token", it.token).toString()
+            }).apply()
+
+    /** Keep the URL and bearer token together in one app-private preference. */
+    private fun storedDescriptorRelay(): DescriptorRelay? {
+        val saved = sp.getString("descriptor_relay", null) ?: return null
+        val relay = try { JSONObject(saved) } catch (_: Exception) { return null }
+        return DescriptorRelay.parse(relay.optString("url"), relay.optString("token"))
+    }
 
     /**
      * The proxy, stored as one JSON value so a read never mixes fields from two writes, and

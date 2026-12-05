@@ -240,7 +240,12 @@ class EngineService : Service() {
             val command = Launch.command(Build.VERSION.SDK_INT, Launch.elfIs64(binary), binary.path)
             EngineController.log.add("[app] starting outpace $version: ${command.joinToString(" ")}")
             ProcessBuilder(command).redirectErrorStream(true).directory(data).also { pb ->
-                pb.environment().putAll(settings.env(data.path, cache.path, EngineSettings.proxySupported(version)))
+                pb.environment().putAll(settings.env(
+                    data.path,
+                    cache.path,
+                    proxySupported = EngineSettings.proxySupported(version),
+                    resolverSupported = EngineSettings.resolverSupported(version),
+                ))
             }.start()
         } catch (e: Exception) {
             fail(getString(R.string.engine_failed_to_start, e.message ?: e.javaClass.simpleName))

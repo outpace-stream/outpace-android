@@ -410,4 +410,12 @@
     <string name="settings_update_you_have_checked">Vous avez la %1$s. Vérifié %2$s.</string>
     <string name="settings_update_check_short">Vérifier</string>
     <string name="settings_update_just_now">à l\'instant</string>
+    <string name="settings_relay">Relais de descripteurs</string>
+    <string name="settings_relay_off">Désactivé</string>
+    <string name="settings_relay_address">URL du relais</string>
+    <string name="settings_relay_token">Jeton Bearer (facultatif)</string>
+    <string name="settings_relay_help">Le relais reçoit les requêtes de flux et peut déterminer quel flux correspond à un identifiant de contenu. Utilisez un relais de confiance.</string>
+    <string name="settings_relay_remove">Supprimer</string>
+    <string name="settings_relay_address_invalid">Saisissez une URL HTTPS ou une URL HTTP de bouclage, sans nom utilisateur, requête ni fragment.</string>
+    <string name="settings_relay_token_invalid">Saisissez un jeton Bearer valide de 16 à 512 caractères.</string>
 </resources>

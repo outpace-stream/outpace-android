@@ -402,4 +402,12 @@
     <string name="settings_update_you_have_checked">Installiert ist %1$s. Geprüft %2$s.</string>
     <string name="settings_update_check_short">Prüfen</string>
     <string name="settings_update_just_now">gerade eben</string>
+    <string name="settings_relay">Deskriptor-Relay</string>
+    <string name="settings_relay_off">Aus</string>
+    <string name="settings_relay_address">Relay-URL</string>
+    <string name="settings_relay_token">Bearer-Token (optional)</string>
+    <string name="settings_relay_help">Das Relay erhält Stream-Abfragen und kann bestimmen, welchen Stream eine Inhalts-ID öffnet. Verwende ein Relay, dem du vertraust.</string>
+    <string name="settings_relay_remove">Entfernen</string>
+    <string name="settings_relay_address_invalid">Gib eine HTTPS-URL oder eine lokale HTTP-URL ohne Benutzername, Abfrage oder Fragment ein.</string>
+    <string name="settings_relay_token_invalid">Gib ein gültiges Bearer-Token mit 16 bis 512 Zeichen ein.</string>
 </resources>

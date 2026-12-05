@@ -434,4 +434,12 @@
     <string name="settings_update_you_have_checked">لديك %1$s. آخر تحقق %2$s.</string>
     <string name="settings_update_check_short">تحقق</string>
     <string name="settings_update_just_now">الآن</string>
+    <string name="settings_relay">وسيط واصفات البث</string>
+    <string name="settings_relay_off">إيقاف</string>
+    <string name="settings_relay_address">عنوان URL للوسيط</string>
+    <string name="settings_relay_token">رمز الوصول (اختياري)</string>
+    <string name="settings_relay_help">يتلقى الوسيط طلبات البحث عن البث ويمكنه تحديد البث الذي يفتحه معرّف المحتوى. استخدم وسيطًا تثق به.</string>
+    <string name="settings_relay_remove">إزالة</string>
+    <string name="settings_relay_address_invalid">أدخل عنوان HTTPS أو عنوان HTTP محليًا، من دون اسم مستخدم أو استعلام أو جزء.</string>
+    <string name="settings_relay_token_invalid">أدخل رمز وصول صالحًا يتكون من 16 إلى 512 محرفًا.</string>
 </resources>

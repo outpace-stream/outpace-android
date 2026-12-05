@@ -25,6 +25,8 @@ data class EngineSettings(
     val proxy: SocksProxy? = null,
     /** DLNA casting through the engine's `/cast/...` routes (engine 1.2.0 and later); needs [lan]. */
     val cast: Boolean = false,
+    /** A user-provided open resolver for descriptor lookups (engine 1.5.0 and later). */
+    val descriptorRelay: DescriptorRelay? = null,
 ) {
     /** Whether the next start sends peer traffic through [proxy] at all, on an engine that supports it. */
     fun proxyOn(proxySupported: Boolean): Boolean = proxySupported && proxy != null && proxyMode != ProxyMode.OFF
@@ -39,7 +41,12 @@ data class EngineSettings(
      * The engine's environment. [proxySupported] is false for an engine older than
      * [PROXY_MIN_VERSION], which then gets no proxy variables and keeps inbound and port mapping as set.
      */
-    fun env(dataDir: String, cacheDir: String, proxySupported: Boolean = true): Map<String, String> = linkedMapOf<String, String>(
+    fun env(
+        dataDir: String,
+        cacheDir: String,
+        proxySupported: Boolean = true,
+        resolverSupported: Boolean = false,
+    ): Map<String, String> = linkedMapOf<String, String>(
         "OUTPACE_BIND" to "${if (lan) "0.0.0.0" else Endpoint.LOOPBACK_HOST}:$port",
         "OUTPACE_DATA_DIR" to dataDir,
         "OUTPACE_CACHE_DIR" to cacheDir,
@@ -64,6 +71,14 @@ data class EngineSettings(
             put("OUTPACE_PROXY_MODE", proxyMode.wire!!)
         }
         if (cast) put("OUTPACE_ENABLE_CAST", "true")
+        if (resolverSupported && descriptorRelay != null) {
+            val token = descriptorRelay.token
+            val resolver = if (token.isEmpty()) descriptorRelay.url else {
+                put(RELAY_TOKEN_ENV, token)
+                "${descriptorRelay.url} token-env=$RELAY_TOKEN_ENV"
+            }
+            put("OUTPACE_RESOLVERS", resolver)
+        }
     }
 
     companion object {
@@ -89,6 +104,11 @@ data class EngineSettings(
         fun proxySupported(version: String): Boolean = Releases.compareVersions(version, PROXY_MIN_VERSION) >= 0
         /** The first engine release with the `/cast/...` routes. */
         const val CAST_MIN_VERSION = "1.2.0"
+
+        private const val RESOLVER_MIN_VERSION = "1.5.0"
+        private const val RELAY_TOKEN_ENV = "OUTPACE_ANDROID_RELAY_TOKEN"
+
+        fun resolverSupported(version: String): Boolean = Releases.compareVersions(version, RESOLVER_MIN_VERSION) >= 0
 
         fun validPort(p: Int) = p in 1024..65535
 

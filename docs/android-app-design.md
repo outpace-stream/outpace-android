@@ -215,6 +215,7 @@ Each maps to an existing variable; see `docs/wiki/Environment-Variables.md` for 
 | Accept inbound peers | `OUTPACE_ENABLE_INBOUND` | engine default (on) |
 | Router port mapping | `OUTPACE_ENABLE_PORT_MAPPING` | engine default (off) |
 | SOCKS5 proxy (engine 1.2.0+) | `OUTPACE_PROXY_MODE` (`on`, `fallback`) and `OUTPACE_PROXY`, only when not off | off |
+| Descriptor relay (engine 1.5.0+) | `OUTPACE_RESOLVERS` with an optional bearer token via `token-env` | off |
 | AceStream-compatible API | `OUTPACE_ACE_COMPAT` | on (stored as `ace_compat_v2`, so the old stored default does not carry over) |
 | Stream search | `OUTPACE_COMPAT_ACESTREAM_SERVICES` | off |
 | AceStream identity | `OUTPACE_ACESTREAM_IDENTITY` (engine 1.1.0 and later, hidden below) | off, variable omitted |
@@ -231,6 +232,9 @@ in that mode the app sends both as `false` and shows their rows disabled with th
 proxy password lives only in app-private preferences (backups are off) and is never logged. The
 Home stream rows show the `network_path` the per-stream `/status` already returns, so the proxy
 adds no requests.
+The descriptor relay is configured for the local engine only. Store one URL and optional token
+together in app-private preferences. Validate addresses and tokens before saving, keep the token
+out of logs, and reuse the existing restart banner. The engine performs all lookups.
 An "advanced" free-form list of extra `KEY=value` variables is the builder's call; if added, it
 only accepts `OUTPACE_*` keys.
 

@@ -410,4 +410,12 @@
     <string name="settings_update_you_have_checked">Você tem a %1$s. Verificado %2$s.</string>
     <string name="settings_update_check_short">Verificar</string>
     <string name="settings_update_just_now">agora mesmo</string>
+    <string name="settings_relay">Relay de descritores</string>
+    <string name="settings_relay_off">Desativado</string>
+    <string name="settings_relay_address">URL do relay</string>
+    <string name="settings_relay_token">Token Bearer (opcional)</string>
+    <string name="settings_relay_help">O relay recebe consultas de transmissões e pode decidir qual transmissão um ID de conteúdo abre. Use um relay de confiança.</string>
+    <string name="settings_relay_remove">Remover</string>
+    <string name="settings_relay_address_invalid">Introduza um URL HTTPS ou HTTP de loopback, sem nome de utilizador, consulta ou fragmento.</string>
+    <string name="settings_relay_token_invalid">Introduza um token Bearer válido de 16 a 512 caracteres.</string>
 </resources>

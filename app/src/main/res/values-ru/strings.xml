@@ -418,4 +418,12 @@
     <string name="settings_update_you_have_checked">У вас установлена %1$s. Проверено %2$s.</string>
     <string name="settings_update_check_short">Проверить</string>
     <string name="settings_update_just_now">только что</string>
+    <string name="settings_relay">Ретранслятор дескрипторов</string>
+    <string name="settings_relay_off">Выключено</string>
+    <string name="settings_relay_address">URL ретранслятора</string>
+    <string name="settings_relay_token">Токен доступа (необязательно)</string>
+    <string name="settings_relay_help">Ретранслятор получает запросы о потоках и может определять, какой поток открывается по идентификатору контента. Используйте доверенный ретранслятор.</string>
+    <string name="settings_relay_remove">Удалить</string>
+    <string name="settings_relay_address_invalid">Введите URL HTTPS или URL HTTP с адресом обратной петли. Имя пользователя, строка запроса и фрагмент недопустимы.</string>
+    <string name="settings_relay_token_invalid">Введите действительный токен доступа длиной от 16 до 512 символов.</string>
 </resources>
