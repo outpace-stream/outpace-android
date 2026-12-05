@@ -125,6 +125,13 @@
     <string name="version_downloading">Downloading v%1$s: %2$s</string>
     <string name="version_installed">v%1$s installed</string>
     <string name="version_failed">Install failed: %1$s</string>
+    <string name="version_import">Import engine from files</string>
+    <string name="version_import_source">Download the .tar.gz archive and its matching .sha256 file from the official Outpace engine releases. Builds for this device (%1$s).</string>
+    <string name="version_import_archive">Choose archive</string>
+    <string name="version_import_checksum_message">Choose the .sha256 file that came with the selected archive.</string>
+    <string name="version_import_checksum">Choose checksum</string>
+    <string name="version_import_progress">Importing engine…</string>
+    <string name="version_import_no_picker">This device has no file picker. Install a file manager that supports Android file selection, then try again.</string>
     <plurals name="version_full">
         <item quantity="one">Only %1$d version can be installed. Remove it first.</item>
         <item quantity="other">Up to %1$d versions can be installed. Remove one first.</item>

@@ -2,6 +2,7 @@ package io.github.outpacestream.android.core
 
 import java.io.File
 import java.io.IOException
+import java.io.InterruptedIOException
 
 /** Installed engine versions under `<root>/engines/<version>/outpace`. */
 class EngineStore(root: File) {
@@ -20,7 +21,14 @@ class EngineStore(root: File) {
      * Verifies [archive] against [checksumText], extracts the engine and installs it as [version].
      * On any failure nothing is left under `engines/`, and an existing install is untouched.
      */
-    fun install(version: String, archive: File, archiveName: String, checksumText: String): File {
+    fun install(
+        version: String,
+        archive: File,
+        archiveName: String,
+        checksumText: String,
+        maxUnpackedBytes: Long = Long.MAX_VALUE,
+        cancelled: () -> Boolean = { false },
+    ): File {
         require(safeVersion(version)) { "invalid version" }
         val expected = Sha256.parse(checksumText, archiveName)
         val actual = Sha256.of(archive)
@@ -31,8 +39,9 @@ class EngineStore(root: File) {
         try {
             if (!staging.mkdirs()) throw IOException("cannot create $staging")
             val bin = File(staging, BINARY)
-            if (!TarGz.extract(archive, BINARY, bin)) throw IOException("archive has no $BINARY")
+            if (!TarGz.extract(archive, BINARY, bin, maxUnpackedBytes)) throw IOException("archive has no $BINARY")
             if (!bin.setExecutable(true, true)) throw IOException("cannot mark engine executable")
+            if (cancelled()) throw InterruptedIOException("install cancelled")
             val target = File(engines, version)
             target.deleteRecursively()
             if (!staging.renameTo(target)) throw IOException("cannot move engine into place")

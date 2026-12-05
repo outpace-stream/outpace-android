@@ -129,6 +129,13 @@
     <string name="version_downloading">جارٍ تنزيل v%1$s: %2$s</string>
     <string name="version_installed">تم تثبيت v%1$s</string>
     <string name="version_failed">فشل التثبيت: %1$s</string>
+    <string name="version_import">استيراد المحرك من الملفات</string>
+    <string name="version_import_source">نزّل أرشيف .tar.gz وملف .sha256 المطابق من إصدارات محرك Outpace الرسمية. إصدارات هذا الجهاز (%1$s).</string>
+    <string name="version_import_archive">اختيار الأرشيف</string>
+    <string name="version_import_checksum_message">اختر ملف .sha256 المرفق بالأرشيف المحدد.</string>
+    <string name="version_import_checksum">اختيار ملف التحقق</string>
+    <string name="version_import_progress">جارٍ استيراد المحرك…</string>
+    <string name="version_import_no_picker">لا تتوفر أداة لاختيار الملفات على هذا الجهاز. ثبّت مدير ملفات يدعم اختيار الملفات في Android، ثم أعد المحاولة.</string>
     <plurals name="version_full">
         <item quantity="zero">يمكن تثبيت %1$d إصدار كحد أقصى. أزل واحدًا أولًا.</item>
         <item quantity="one">يمكن تثبيت %1$d إصدار فقط. أزله أولًا.</item>

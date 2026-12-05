@@ -353,6 +353,14 @@ A download becomes the selected version only when this device has none selected 
 while the engine runs restarts it on the new version. Up to 3 versions can be installed at once. The running
 version, or one that is starting, can't be removed.
 
+If the built-in download fails, use **Import engine from files** on the same screen. On another
+device, download the Android `.tar.gz` for your device's target and its matching `.tar.gz.sha256`
+from the [official engine releases](https://github.com/outpace-stream/outpace-engine/releases).
+Copy both files to Downloads or to a USB drive that the Android device can read. Keep the
+original archive name and leave the archive packed. In Outpace, select the archive first and the
+checksum second. The import verifies the archive and works offline. If the device has no built-in
+file picker, use a file manager that supports Android's file selection dialog.
+
 When a newer release exists, Settings > Local engine shows a **vX.Y.Z available** button. The app checks GitHub when the main screen opens, at most once a day, and never upgrades
 the engine by itself.
 

@@ -121,6 +121,13 @@
     <string name="version_downloading">v%1$s indiriliyor: %2$s</string>
     <string name="version_installed">v%1$s yüklendi</string>
     <string name="version_failed">Yükleme başarısız oldu: %1$s</string>
+    <string name="version_import">Motoru dosyalardan içe aktar</string>
+    <string name="version_import_source">Resmî Outpace motor sürümlerinden .tar.gz arşivini ve ona ait .sha256 dosyasını indirin. Bu cihazla uyumlu derlemeler (%1$s).</string>
+    <string name="version_import_archive">Arşivi seç</string>
+    <string name="version_import_checksum_message">Seçilen arşive ait .sha256 dosyasını seçin.</string>
+    <string name="version_import_checksum">Sağlama toplamını seç</string>
+    <string name="version_import_progress">Motor içe aktarılıyor…</string>
+    <string name="version_import_no_picker">Bu cihazda dosya seçici yok. Android dosya seçimini destekleyen bir dosya yöneticisi yükleyip tekrar deneyin.</string>
     <plurals name="version_full">
         <item quantity="one">Yalnızca %1$d sürüm yüklenebilir. Önce onu kaldırın.</item>
         <item quantity="other">En fazla %1$d sürüm yüklenebilir. Önce birini kaldırın.</item>

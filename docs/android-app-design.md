@@ -366,6 +366,10 @@ JVM tests.
   `filesDir/engines/<version>/outpace`, then mark it installed. A failed or cancelled download
   leaves nothing behind. Download progress is shown; the download runs only while the user waits
   on that screen (no background download service in v1).
+- **Import engine from files** works without the release list or a network connection. The user
+  selects an official Android archive for a supported device target and its checksum using the
+  system picker or a compatible file manager. The app verifies the files and installs the engine
+  in the same private store. An import uses a free version slot and preserves any installed copy.
 - **Activate:** choosing an installed version makes it the active engine; if the engine is
   running, the app restarts it on the new version.
 - **Storage bound:** at most 3 installed versions; installing a fourth asks which to remove.
