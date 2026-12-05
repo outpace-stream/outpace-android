@@ -37,6 +37,8 @@
             <Button android:id="@+id/refresh" style="@style/Button.Text" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/versions_refresh" />
         </LinearLayout>
+        <Button android:id="@+id/import_engine" style="@style/Button.Text" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/version_import" />
         <LinearLayout android:id="@+id/list" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:layout_marginTop="8dp" />
     </LinearLayout>

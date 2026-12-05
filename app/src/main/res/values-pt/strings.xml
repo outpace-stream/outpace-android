@@ -123,6 +123,13 @@
     <string name="version_downloading">Baixando v%1$s: %2$s</string>
     <string name="version_installed">v%1$s instalada</string>
     <string name="version_failed">Falha na instalação: %1$s</string>
+    <string name="version_import">Importar motor de arquivos</string>
+    <string name="version_import_source">Baixe o arquivo .tar.gz e o .sha256 correspondente das versões oficiais do motor Outpace. Builds para este dispositivo (%1$s).</string>
+    <string name="version_import_archive">Escolher arquivo</string>
+    <string name="version_import_checksum_message">Escolha o arquivo .sha256 que acompanha o arquivo selecionado.</string>
+    <string name="version_import_checksum">Escolher soma de verificação</string>
+    <string name="version_import_progress">Importando motor…</string>
+    <string name="version_import_no_picker">Este dispositivo não tem seletor de arquivos. Instale um gerenciador compatível com a seleção de arquivos do Android e tente novamente.</string>
     <plurals name="version_full">
         <item quantity="one">Só é possível instalar %1$d versão. Remova-a primeiro.</item>
         <item quantity="many">É possível instalar até %1$d versões. Remova uma primeiro.</item>

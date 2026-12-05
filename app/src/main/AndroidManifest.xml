@@ -25,6 +25,15 @@
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="http" android:mimeType="application/vnd.apple.mpegurl" />
         </intent>
+        <!-- Document import can fall back to a file manager on Android TV. -->
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <data android:mimeType="application/*" />
+        </intent>
         <!-- Battery optimisation screens, resolved before the Settings row is offered. -->
         <intent>
             <action

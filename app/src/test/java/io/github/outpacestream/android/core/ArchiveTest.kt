@@ -3,6 +3,7 @@ package io.github.outpacestream.android.core
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -42,6 +43,13 @@ class ArchiveTest {
         val dest = File(tmp.root, "out")
         assertTrue(TarGz.extract(releaseArchive(), "outpace", dest))
         assertArrayEquals(engine, dest.readBytes())
+    }
+
+    @Test fun refusesToExtractPastTheUnpackedLimit() {
+        val dest = File(tmp.root, "out")
+        val archive = releaseArchive()
+        assertThrows(IOException::class.java) { TarGz.extract(archive, "outpace", dest, maxBytes = 2048) }
+        assertFalse(dest.exists())
     }
 
     @Test fun missingEntryReturnsFalse() {

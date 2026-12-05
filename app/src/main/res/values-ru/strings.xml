@@ -125,6 +125,13 @@
     <string name="version_downloading">Загрузка v%1$s: %2$s</string>
     <string name="version_installed">v%1$s установлена</string>
     <string name="version_failed">Ошибка установки: %1$s</string>
+    <string name="version_import">Импортировать движок из файлов</string>
+    <string name="version_import_source">Скачайте архив .tar.gz и соответствующий файл .sha256 из официальных релизов движка Outpace. Сборки для этого устройства (%1$s).</string>
+    <string name="version_import_archive">Выбрать архив</string>
+    <string name="version_import_checksum_message">Выберите файл .sha256 для выбранного архива.</string>
+    <string name="version_import_checksum">Выбрать файл контрольной суммы</string>
+    <string name="version_import_progress">Импорт движка…</string>
+    <string name="version_import_no_picker">На устройстве нет средства выбора файлов. Установите файловый менеджер с поддержкой выбора файлов в Android и повторите попытку.</string>
     <plurals name="version_full">
         <item quantity="one">Можно установить не более %1$d версии. Сначала удалите её.</item>
         <item quantity="few">Можно установить не более %1$d версий. Сначала удалите одну.</item>

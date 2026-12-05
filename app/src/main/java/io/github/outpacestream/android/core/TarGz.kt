@@ -2,6 +2,7 @@ package io.github.outpacestream.android.core
 
 import java.io.EOFException
 import java.io.File
+import java.io.IOException
 import java.io.InputStream
 import java.util.zip.GZIPInputStream
 
@@ -13,21 +14,29 @@ object TarGz {
      * Copies the first regular file whose path is [fileName] or ends in `/[fileName]` to [dest].
      * Returns false when the archive has no such entry.
      */
-    fun extract(archive: File, fileName: String, dest: File): Boolean =
-        GZIPInputStream(archive.inputStream().buffered(), 64 * 1024).use { extract(it, fileName, dest) }
+    fun extract(archive: File, fileName: String, dest: File, maxBytes: Long = Long.MAX_VALUE): Boolean =
+        GZIPInputStream(archive.inputStream().buffered(), 64 * 1024).use { extract(it, fileName, dest, maxBytes) }
 
-    fun extract(input: InputStream, fileName: String, dest: File): Boolean {
+    fun extract(input: InputStream, fileName: String, dest: File, maxBytes: Long = Long.MAX_VALUE): Boolean {
         val header = ByteArray(BLOCK)
         var nextName: String? = null
         var zeroBlocks = 0
+        var remaining = maxBytes
         while (true) {
             if (!readBlock(input, header)) return false
+            remaining -= BLOCK
+            if (remaining < 0) throw IOException("unpacked archive is too large")
             if (header.all { it.toInt() == 0 }) {
                 if (++zeroBlocks == 2) return false
                 continue
             }
             zeroBlocks = 0
             val size = parseSize(header)
+            val padding = (BLOCK - size % BLOCK) % BLOCK
+            if (size < 0 || size > remaining - padding) {
+                throw IOException("unpacked archive is too large")
+            }
+            remaining -= size + padding
             val type = header[156].toInt().toChar()
             when (type) {
                 'L' -> nextName = cString(readBytes(input, size))
