@@ -431,8 +431,8 @@ apply on the next engine start, through the usual **Restart** banner.
 In **Settings > Local engine > Network**, open **Descriptor relay** and enter the URL of a relay
 you run or trust, with its bearer token if required. The engine can use the relay to look up
 stream descriptors when its catalog cannot answer. The relay sees the lookups it receives, and
-the engine trusts it to resolve content IDs. Use HTTPS for a relay on another device. Plain
-HTTP works for loopback addresses on this device.
+the engine trusts it to resolve content IDs. Use HTTPS for a relay on another device. On this
+device, plain HTTP works with addresses such as `localhost`, `127.0.0.1` or `[::1]`.
 
 The token stays in the app's private settings and is passed to the engine separately from the
 URL. Restart the engine to apply a saved change. **Remove** clears both the URL and the token.

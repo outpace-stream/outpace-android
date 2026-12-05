@@ -18,3 +18,4 @@
 - [x] Add a version-gated local settings row and a D-pad-usable dialog for the URL and optional masked token. Provide removal and explain that the relay receives lookups and is trusted for content-ID answers.
 - [x] Update the app guide and design with the settings scope, restart behavior, and token handling.
 - [x] Run the Android CI commands and identifier check. Use a configured local engine with a test relay to verify request routing and authentication without recording tokens or live identifiers.
+- [x] Verify authenticated playback with the catalog unreachable. In a loopback-only Linux network, the released v1.5.1 engine used a relay configured with the app's `token-env` format. The configured catalog port refused connections, the relay received one authenticated lookup, and the engine reported `playing` with `resolution.source=resolver`. FFmpeg decoded 60 frames from the generated broadcast.
