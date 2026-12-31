@@ -54,6 +54,8 @@ flowchart LR
   [engine releases](https://github.com/outpace-stream/outpace-engine/releases), checks its
   SHA-256, keeps up to three versions side by side, and runs the one you select from a
   foreground service. It tells you when a newer engine exists and never upgrades on its own.
+  Without a working download, you can
+  [import an engine from files](docs/Android-App.md#engine-versions) copied from another device.
 - **Or use an engine you already run.** Add a remote engine by address (a home server, NAS or TV
   box, plain HTTP or behind an HTTPS proxy). Home, Search and playback then use that engine, and
   video goes straight from it to your player.
@@ -63,8 +65,7 @@ flowchart LR
   newer, the same link with `127.0.0.1` may open in a browser or player instead of offering
   Outpace; see the [user guide](docs/Android-App.md#playing-a-stream).
 - **Experimental TVBus playback.** Open, share or paste a `tvbus://` link for a public channel.
-  TVBus is off by default and requires a [compatible engine](docs/Android-App.md#tvbus).
-  Engine v1.7.0 and earlier releases lack it.
+  TVBus is off by default and needs [engine v1.8.0 or newer](docs/Android-App.md#tvbus).
 - **Shows how a start is going.** "Looking up the stream", "Finding peers (3)", "Buffering",
   then a clear reason if it fails, such as no peers or protected content.
 - **Search by name.** Optional [stream search](https://github.com/outpace-stream/outpace-engine/wiki/Stream-Search)
@@ -74,7 +75,7 @@ flowchart LR
 - **Built for the couch, too.** Every screen works with a D-pad. On TVs, tablets and landscape
   phones the tabs become a side rail, and the app can start the engine when the TV boots.
 - **Network options when you need them.** A SOCKS5 proxy for networks that block peer-to-peer,
-  LAN access for other devices, seeding and upload limits, router port mapping, a low-memory
+  LAN access for other devices, a descriptor relay, seeding and upload limits, router port mapping, a low-memory
   mode and [engine camouflage](https://github.com/outpace-stream/outpace-engine/wiki/Engine-Camouflage).
 - **Easy on the battery.** Peer and buffer details are fetched only while a screen is open; in the
   background the app checks the engine every 30 seconds, holds a wake lock only while a stream is active, and can stop an idle
@@ -91,7 +92,7 @@ flowchart LR
 | --- | --- |
 | Android | 5.0 (Lollipop) or newer, phones, tablets, Android TV and Google TV |
 | Processor | 64-bit ARM (`arm64-v8a`), 32-bit ARM (`armeabi-v7a`) or x86_64 (emulators, ChromeOS, Intel and AMD TV boxes). Many TV boxes run 32-bit Android on a 64-bit chip; the app picks the matching engine build. 32-bit x86 is not supported. |
-| Engine | Outpace v1.0.0 or newer on 64-bit ARM, v1.0.2 or newer on 32-bit ARM, v1.2.1 or newer on x86_64. Search, Play on TV, the proxy and camouflage need newer engines; the app shows each setting only when the selected engine supports it. |
+| Engine | Outpace v1.0.0 or newer on 64-bit ARM, v1.0.2 or newer on 32-bit ARM, v1.2.1 or newer on x86_64. Search, Play on TV, the proxy, camouflage, the descriptor relay and TVBus need newer engines; the app shows each setting only when the selected engine supports it. |
 | Player | Any video player app, for example VLC. |
 
 ## Install
@@ -194,6 +195,8 @@ Regenerate them there and copy its `android/res` into `app/src/main/res`; do not
 
 - [outpace-engine](https://github.com/outpace-stream/outpace-engine): the engine itself, for
   Linux, macOS, Windows, FreeBSD, Docker and Android.
+- [outpace-dash](https://github.com/outpace-stream/outpace-dash): a web dashboard to watch,
+  monitor and manage engines from a browser.
 - [Engine wiki](https://github.com/outpace-stream/outpace-engine/wiki): installation,
   configuration, playback and troubleshooting.
 

@@ -271,9 +271,9 @@ The app plays live streams. VOD content ids are not handled yet.
 ## TVBus
 
 [TVBus](https://github.com/outpace-stream/outpace-engine/wiki/TVBus) is experimental and off by
-default. Only public, unencrypted channels work. Engine releases through v1.7.0 lack TVBus.
+default. Only public, unencrypted channels work. It needs engine v1.8.0 or newer.
 
-- **Local engine.** On supported versions, go to **Settings > Local engine > Peers**, turn on
+- **Local engine.** Go to **Settings > Local engine > Peers**, turn on
   **Enable TVBus** and restart the engine. The switch appears with engine v1.8.0 and later.
 - **Remote engine.** Enable TVBus on that engine and restart it.
 
