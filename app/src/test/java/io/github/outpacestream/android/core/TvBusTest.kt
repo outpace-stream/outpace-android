@@ -32,6 +32,11 @@ class TvBusTest {
         assertEquals(ContentId.Result.Id(ref), ContentId.extract("$infohash $link"))
     }
 
+    @Test(timeout = 5_000) fun manyTvBusLinksInOneGetstreamLinkAreReadOnce() {
+        val long = "http://localhost/ace/getstream?id=$cid&note=" + "tvbus://".repeat(50_000)
+        assertEquals(ContentId.Result.Id(cid), ContentId.extract(long))
+    }
+
     @Test fun rejectsMalformedLinksWithoutFallingBackToAce() {
         for (suffix in listOf("", "0", "O", "I", "l", "$id/", "${id}_", "${id}?id=$cid", cid, "a".repeat(505))) {
             assertEquals(ContentId.Result.None, ContentId.extract("tvbus://$suffix"))

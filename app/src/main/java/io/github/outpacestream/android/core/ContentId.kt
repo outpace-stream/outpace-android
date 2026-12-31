@@ -26,17 +26,17 @@ object ContentId {
 
     fun extract(text: String): Result {
         // Keep the raw authority intact. Never reinterpret a malformed TVBus link as bare hex.
-        for (scheme in tvBusScheme.findAll(text)) {
-            val start = text.substring(0, scheme.range.first).indexOfLast { it.isWhitespace() } + 1
-            val end = whitespace.find(text, scheme.range.last + 1)?.range?.first ?: text.length
+        val tokens = text.split(whitespace)
+        for (token in tokens) {
+            val scheme = tvBusScheme.find(token) ?: continue
             // Inside a getstream link it is only a parameter value.
-            if (GetStreamLink.parse(text.substring(start, end)) != null) continue
-            val link = text.substring(scheme.range.first, end).trimEnd('.', ',', ';', '!', ')', ']', '>', '"', '\'')
+            if (GetStreamLink.parse(token) != null) continue
+            val link = token.substring(scheme.range.first).trimEnd('.', ',', ';', '!', ')', ']', '>', '"', '\'')
             return StreamRef.parse(link)?.let { Result.Id(it) } ?: Result.None
         }
         // A getstream link reads as it does when opened; any id in the text still wins over an infohash.
         var getstreamInfohash = false
-        for (token in text.split(whitespace)) {
+        for (token in tokens) {
             when (val r = GetStreamLink.parse(token)) {
                 is Result.Id -> return r
                 Result.Infohash -> getstreamInfohash = true
