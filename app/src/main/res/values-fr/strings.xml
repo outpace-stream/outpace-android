@@ -432,4 +432,12 @@
     <string name="settings_relay_remove">Supprimer</string>
     <string name="settings_relay_address_invalid">Saisissez une URL HTTPS ou une URL HTTP de bouclage, sans nom utilisateur, requête ni fragment.</string>
     <string name="settings_relay_token_invalid">Saisissez un jeton Bearer valide de 16 à 512 caractères.</string>
+    <string name="lists_title">Listes de chaînes</string>
+    <string name="lists_add">Ajouter une liste</string>
+    <string name="lists_all">Toutes les chaînes</string>
+    <string name="lists_source">URL ou contenu de la liste</string>
+    <string name="lists_help">Activez les listes sur un moteur compatible et redémarrez-le. Toute personne ayant accès à l’API peut gérer les listes.</string>
+    <string name="lists_error">Impossible de charger ou de mettre à jour cette liste.</string>
+    <string name="lists_group">Groupe</string>
+    <string name="lists_file">Choisir un fichier</string>
 </resources>

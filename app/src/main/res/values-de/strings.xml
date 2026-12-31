@@ -424,4 +424,12 @@
     <string name="settings_relay_remove">Entfernen</string>
     <string name="settings_relay_address_invalid">Gib eine HTTPS-URL oder eine lokale HTTP-URL ohne Benutzername, Abfrage oder Fragment ein.</string>
     <string name="settings_relay_token_invalid">Gib ein gültiges Bearer-Token mit 16 bis 512 Zeichen ein.</string>
+    <string name="lists_title">Senderlisten</string>
+    <string name="lists_add">Liste hinzufügen</string>
+    <string name="lists_all">Alle Sender</string>
+    <string name="lists_source">URL oder Inhalt der Liste</string>
+    <string name="lists_help">Senderlisten in einer kompatiblen Engine aktivieren und diese neu starten. Jeder mit API-Zugriff kann Listen verwalten.</string>
+    <string name="lists_error">Liste konnte nicht geladen oder aktualisiert werden.</string>
+    <string name="lists_group">Gruppe</string>
+    <string name="lists_file">Datei wählen</string>
 </resources>

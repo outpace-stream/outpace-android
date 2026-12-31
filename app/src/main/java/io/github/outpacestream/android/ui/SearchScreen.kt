@@ -77,6 +77,10 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
     }
 
     init {
+        find<Button>(R.id.open_lists).setOnClickListener {
+            host.askNotificationPermission()
+            host.startActivity(android.content.Intent(host, ListsActivity::class.java))
+        }
         searchButton.setOnClickListener { submit(query.text.toString()) }
         query.setOnEditorActionListener { _, action, event ->
             val enter = event?.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP

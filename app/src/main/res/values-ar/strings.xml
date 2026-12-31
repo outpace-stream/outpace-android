@@ -456,4 +456,12 @@
     <string name="settings_relay_remove">إزالة</string>
     <string name="settings_relay_address_invalid">أدخل عنوان HTTPS أو عنوان HTTP محليًا، من دون اسم مستخدم أو استعلام أو جزء.</string>
     <string name="settings_relay_token_invalid">أدخل رمز وصول صالحًا يتكون من 16 إلى 512 محرفًا.</string>
+    <string name="lists_title">قوائم القنوات</string>
+    <string name="lists_add">إضافة قائمة</string>
+    <string name="lists_all">كل القنوات</string>
+    <string name="lists_source">رابط القائمة أو محتواها</string>
+    <string name="lists_help">فعّل القوائم على محرك متوافق وأعد تشغيله. يمكن لكل من لديه وصول إلى واجهة API إدارة القوائم.</string>
+    <string name="lists_error">تعذّر تحميل القائمة أو تحديثها.</string>
+    <string name="lists_group">المجموعة</string>
+    <string name="lists_file">اختيار ملف</string>
 </resources>

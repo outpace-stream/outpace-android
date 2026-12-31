@@ -7,6 +7,8 @@
 
         <TextView style="@style/Text.Title" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="@string/search_title" />
+        <Button android:id="@+id/open_lists" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/lists_title" android:layout_marginTop="12dp" />
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:orientation="horizontal" android:gravity="center_vertical">

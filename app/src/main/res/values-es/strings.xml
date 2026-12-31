@@ -432,4 +432,12 @@
     <string name="settings_relay_remove">Quitar</string>
     <string name="settings_relay_address_invalid">Introduce una URL HTTPS o una URL HTTP de bucle local, sin usuario, consulta ni fragmento.</string>
     <string name="settings_relay_token_invalid">Introduce un token de acceso válido de entre 16 y 512 caracteres.</string>
+    <string name="lists_title">Listas de canales</string>
+    <string name="lists_add">Añadir lista</string>
+    <string name="lists_all">Todos los canales</string>
+    <string name="lists_source">URL o contenido de la lista</string>
+    <string name="lists_help">Activa las listas en un motor compatible y reinícialo. Quien tenga acceso a la API podrá gestionarlas.</string>
+    <string name="lists_error">No se pudo cargar o actualizar la lista.</string>
+    <string name="lists_group">Grupo</string>
+    <string name="lists_file">Elegir archivo</string>
 </resources>
