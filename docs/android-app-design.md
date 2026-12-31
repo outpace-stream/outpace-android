@@ -33,8 +33,7 @@ It must work equally well on a phone and on an Android TV box.
 ## Non-goals
 
 - No built-in player, ever. Playback is always delegated to another app.
-- No channel lists, playlists or EPG. Stream-name search is the one discovery feature, and only
-  through the engine's own opt-in `GET /search` (feature 9).
+- No bundled catalogue or EPG. Channel lists and public search are independent engine features.
 - No broadcasting UI (RTMP, SRT, `outpace broadcast`).
 - No self-update of the app itself in v1 (a newer APK is installed by hand). Engine versions are
   managed in-app, see feature 7.
@@ -217,6 +216,7 @@ Each maps to an existing variable; see `docs/wiki/Environment-Variables.md` for 
 | SOCKS5 proxy (engine 1.2.0+) | `OUTPACE_PROXY_MODE` (`on`, `fallback`) and `OUTPACE_PROXY`, only when not off | off |
 | Descriptor relay (engine 1.5.0+) | `OUTPACE_RESOLVERS` with an optional bearer token via `token-env` | off |
 | AceStream-compatible API | `OUTPACE_ACE_COMPAT` | on (stored as `ace_compat_v2`, so the old stored default does not carry over) |
+| Channel lists | `OUTPACE_ENABLE_LISTS=1` | off |
 | Stream search | `OUTPACE_COMPAT_ACESTREAM_SERVICES` | off |
 | Enable TVBus (experimental) | `OUTPACE_ENABLE_TVBUS=1` on supported local versions | off |
 | AceStream identity | `OUTPACE_ACESTREAM_IDENTITY` (engine 1.1.0 and later, hidden below) | off, variable omitted |
@@ -539,3 +539,10 @@ DLNA/UPnP media renderers and tell one to play a live stream (`/cast/` routes, o
   ship live-only in v1 and say so in the wiki.
 - Whether to add `x86_64` engine release assets for emulator use.
 - The app owns its APK workflow; engine workflows only publish engine archives.
+
+## Engine-managed channel lists
+
+Search opens a separate channel list screen. The selected engine owns storage, parsing,
+refresh and M3U generation. The app forwards a URL, pasted text or a bounded UTF-8 document.
+It keeps no subscription credentials or library database. Results use the existing typed
+playback handoff. The screen creates at most 40 channel buttons per page and never polls.

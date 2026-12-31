@@ -75,10 +75,14 @@ object Http {
      * A request that returns any status with its body (or error body) instead of throwing, within
      * [totalMs] overall like [getWithin]. With [json], sends it as an `application/json` body.
      */
-    fun requestWithin(method: String, url: String, totalMs: Int, json: String? = null): Response {
+    fun requestWithin(
+        method: String, url: String, totalMs: Int, json: String? = null,
+        maxBytes: Int = MAX_ERROR, followRedirects: Boolean = HttpURLConnection.getFollowRedirects(),
+    ): Response {
         val deadline = System.nanoTime() + totalMs * 1_000_000L
         val c = open(url, readTimeout = totalMs, connectTimeout = totalMs)
         c.requestMethod = method
+        c.instanceFollowRedirects = followRedirects
         c.setRequestProperty("Accept", "application/json")
         val timer = deadlines.schedule({ c.disconnect() }, totalMs.toLong(), TimeUnit.MILLISECONDS)
         try {
@@ -92,7 +96,7 @@ object Http {
             }
             val code = c.responseCode
             val stream = if (code in 200..299) c.inputStream else c.errorStream
-            val bytes = stream?.use { it.readBytesBounded(MAX_ERROR, deadline) } ?: ByteArray(0)
+            val bytes = stream?.use { it.readBytesBounded(maxBytes, deadline) } ?: ByteArray(0)
             if (timer.isDone) throw InterruptedIOException("deadline of $totalMs ms exceeded")
             return Response(code, String(bytes, Charsets.UTF_8))
         } catch (e: IOException) {

@@ -424,4 +424,12 @@
     <string name="settings_relay_remove">Kaldır</string>
     <string name="settings_relay_address_invalid">Kullanıcı adı, sorgu veya parça içermeyen bir HTTPS URL adresi ya da yerel geri döngü HTTP adresi girin.</string>
     <string name="settings_relay_token_invalid">16 ile 512 karakter arasında geçerli bir erişim belirteci girin.</string>
+    <string name="lists_title">Kanal listeleri</string>
+    <string name="lists_add">Liste ekle</string>
+    <string name="lists_all">Tüm kanallar</string>
+    <string name="lists_source">Liste URL’si veya içeriği</string>
+    <string name="lists_help">Uyumlu bir motorda listeleri etkinleştirip motoru yeniden başlatın. API erişimi olan herkes listeleri yönetebilir.</string>
+    <string name="lists_error">Liste yüklenemedi veya güncellenemedi.</string>
+    <string name="lists_group">Grup</string>
+    <string name="lists_file">Dosya seç</string>
 </resources>

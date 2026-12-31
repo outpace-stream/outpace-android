@@ -40,6 +40,7 @@ class Prefs(context: Context) {
             uploadLimit = UploadLimit.fromKey(sp.getString("upload_limit", null)),
             peerPort = sp.getInt("peer_port", EngineSettings.DEFAULT_PEER_PORT),
             tvBus = sp.getBoolean("tvbus", false),
+            lists = sp.getBoolean("lists", false),
             acestreamIdentity = sp.getBoolean("acestream_identity", false),
             proxyMode = ProxyMode.fromKey(sp.getString("proxy_mode", null)),
             proxy = storedProxy(),
@@ -54,6 +55,7 @@ class Prefs(context: Context) {
             .putBoolean("catalog_fallback", s.catalogFallback).putBoolean("low_memory", s.lowMemory)
             .putString("upload_limit", s.uploadLimit.key).putInt("peer_port", s.peerPort)
             .putBoolean("tvbus", s.tvBus)
+            .putBoolean("lists", s.lists)
             .putBoolean("acestream_identity", s.acestreamIdentity)
             .putString("proxy_mode", s.proxyMode.key).also { putProxy(it, s.proxy) }
             .putBoolean("cast", s.cast)

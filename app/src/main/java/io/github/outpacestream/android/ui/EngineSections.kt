@@ -110,6 +110,7 @@ class EngineSections(private val host: MainActivity, private val root: View) {
         val network = find<LinearLayout>(R.id.group_network)
         val peers = find<LinearLayout>(R.id.group_peers)
         rows.engineToggle(search, R.string.settings_search, R.string.settings_search_summary, { it.search }) { s, v -> s.copy(search = v) }
+        rows.engineToggle(search, R.string.lists_title, R.string.lists_help, { it.lists }) { s, v -> s.copy(lists = v) }
         rows.engineChoice(
             playback, R.string.settings_startup_buffer, R.string.settings_startup_buffer_summary,
             listOf(

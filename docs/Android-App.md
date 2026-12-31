@@ -331,6 +331,21 @@ The list is empty when the TV is off, on another network or VLAN, on guest Wi-Fi
 DLNA or screen sharing setting off. Casting covers live streams only, and renderer addresses
 are IPv4 only, like the engine.
 
+## Channel lists
+
+Use a build of the engine with the [lists API](https://github.com/outpace-stream/outpace-engine/pull/925).
+For this device, turn on **Channel lists** in Settings and restart the engine. A remote engine
+needs `OUTPACE_ENABLE_LISTS=1` on its host. Keep API access restricted to trusted devices.
+Anyone with access can change the lists. Public stream search can stay off.
+
+Open **Search → Channel lists → Add a list**. Give it a name and enter a public HTTP(S)
+subscription URL, paste list contents or choose a UTF-8 file (M3U, W3U, CSV or text).
+The engine accepts up to 2 MiB including the JSON wrapper. It stores URLs with any query
+tokens on the engine host. Select a list to rename, refresh a subscription or remove it.
+Search by channel name or enter an exact group name. Select a channel to open the player.
+**M3U · Copy URL** copies the filtered playlist address for the current selection.
+A loopback URL only works on this device while the engine is running.
+
 ## Search
 
 **Search** looks up streams by name through the engine's

@@ -28,6 +28,7 @@ data class EngineSettings(
     /** A user-provided open resolver for descriptor lookups (engine 1.5.0 and later). */
     val descriptorRelay: DescriptorRelay? = null,
     val tvBus: Boolean = false,
+    val lists: Boolean = false,
 ) {
     /** Whether the next start sends peer traffic through [proxy] at all, on an engine that supports it. */
     fun proxyOn(proxySupported: Boolean): Boolean = proxySupported && proxy != null && proxyMode != ProxyMode.OFF
@@ -73,6 +74,7 @@ data class EngineSettings(
             put("OUTPACE_PROXY_MODE", proxyMode.wire!!)
         }
         if (tvBusSupported && tvBus) put("OUTPACE_ENABLE_TVBUS", "1")
+        if (lists) put("OUTPACE_ENABLE_LISTS", "1")
         if (cast) put("OUTPACE_ENABLE_CAST", "true")
         if (resolverSupported && descriptorRelay != null) {
             val token = descriptorRelay.token

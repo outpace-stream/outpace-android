@@ -434,4 +434,12 @@
     <string name="settings_relay_remove">Remove</string>
     <string name="settings_relay_address_invalid">Enter an HTTPS URL or a loopback HTTP URL, without a username, query or fragment.</string>
     <string name="settings_relay_token_invalid">Enter a valid bearer token of 16 to 512 characters.</string>
+    <string name="lists_title">Channel lists</string>
+    <string name="lists_add">Add a list</string>
+    <string name="lists_all">All channels</string>
+    <string name="lists_source">List URL or contents</string>
+    <string name="lists_help">Enable channel lists on a compatible engine and restart it. Anyone with API access can manage lists.</string>
+    <string name="lists_error">Could not load or update this list.</string>
+    <string name="lists_group">Group</string>
+    <string name="lists_file">Choose file</string>
 </resources>

@@ -440,4 +440,12 @@
     <string name="settings_relay_remove">Удалить</string>
     <string name="settings_relay_address_invalid">Введите URL HTTPS или URL HTTP с адресом обратной петли. Имя пользователя, строка запроса и фрагмент недопустимы.</string>
     <string name="settings_relay_token_invalid">Введите действительный токен доступа длиной от 16 до 512 символов.</string>
+    <string name="lists_title">Списки каналов</string>
+    <string name="lists_add">Добавить список</string>
+    <string name="lists_all">Все каналы</string>
+    <string name="lists_source">URL или содержимое списка</string>
+    <string name="lists_help">Включите списки на совместимом движке и перезапустите его. Управлять списками может любой пользователь с доступом к API.</string>
+    <string name="lists_error">Не удалось загрузить или обновить список.</string>
+    <string name="lists_group">Группа</string>
+    <string name="lists_file">Выбрать файл</string>
 </resources>
