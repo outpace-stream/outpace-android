@@ -275,7 +275,7 @@ Flow:
 
 1. Validate the id (40 hex characters for Ace Stream, case-sensitive base58 for TVBus, at most
    512 characters including `tvbus://`). Local TVBus playback requires `TVBUS_MIN_VERSION`
-   (provisionally 1.8.0) and the setting in effect at engine start.
+   (1.8.0) and the setting in effect at engine start.
 2. If the engine is not running, start it and wait for `/healthz` (bounded by the start timeout).
 3. For TVBus playback, check `GET /networks` once with a three-second deadline. A failed
    check leaves availability unknown. Use the selected engine’s `/streams/tvbus/<id>` route
