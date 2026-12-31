@@ -1,6 +1,8 @@
 package io.github.outpacestream.android.ui
 
 import android.app.AlertDialog
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
@@ -80,7 +82,7 @@ class HomeScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent, R
             is ContentId.Result.Id -> {
                 idInput.error = null
                 idInput.hideKeyboard()
-                host.play(StreamRef.contentId(r.hex), null)
+                host.play(r.ref, null)
             }
             ContentId.Result.Infohash -> idInput.error = host.getString(R.string.play_infohash)
             ContentId.Result.None -> idInput.error = host.getString(R.string.play_input_invalid)
@@ -176,7 +178,7 @@ class HomeScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent, R
     private fun renderStreams() {
         val list = EngineController.streams
         streamsTitle.visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
-        streams.syncRows(list, { it.id }, ::newRow) { row, st -> bindStream(row, st) }
+        streams.syncRows(list, { it.network to it.id }, ::newRow) { row, st -> bindStream(row, st) }
     }
 
     private fun bindStream(row: View, st: StreamInfo) {
@@ -219,9 +221,9 @@ class HomeScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent, R
     private fun renderRecent() {
         val list = prefs.recent
         recentHeader.visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
-        val titles = EngineController.streams.associate { it.id to it.title }
+        val titles = EngineController.streams.associate { it.ref to it.title }
         recent.syncRows(list, { it.ref }, ::newRow) { row, entry ->
-            val name = entry.name ?: titles[entry.ref.selector]
+            val name = entry.name ?: titles[entry.ref]
             row.findViewById<TextView>(R.id.title).text = name ?: host.getString(R.string.untitled)
             row.findViewById<TextView>(R.id.meta).text = host.joinMeta(listOf(host.kindLabel(entry.ref), entry.ref.short))
             val play = row.findViewById<Button>(R.id.play)
@@ -237,10 +239,21 @@ class HomeScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent, R
         val copyLink = entry.ref.link?.let { link ->
             host.getString(R.string.recent_menu_copy_link) to { copy("link", link) }
         }
+        val shareLink = entry.ref.link?.let { link ->
+            host.getString(R.string.recent_menu_share_link) to {
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, link)
+                try {
+                    host.startActivity(Intent.createChooser(send, host.getString(R.string.recent_menu_share_link)))
+                } catch (_: ActivityNotFoundException) {
+                    copy("link", link)
+                }
+            }
+        }
         val options = listOfNotNull(
             host.getString(R.string.recent_menu_play) to { host.play(entry.ref, name) },
             copyLink,
-            host.getString(R.string.recent_menu_copy) to { copy("id", entry.ref.hex) },
+            shareLink,
+            host.getString(R.string.recent_menu_copy) to { copy("id", entry.ref.id) },
             host.getString(R.string.recent_menu_remove) to { prefs.removeRecent(entry); render() },
         )
         AlertDialog.Builder(host)

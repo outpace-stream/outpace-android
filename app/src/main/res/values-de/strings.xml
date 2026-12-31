@@ -38,9 +38,9 @@
     <string name="play_copied">URL kopiert</string>
     <string name="play_preparing">Engine wird gestartet</string>
     <string name="play_ready">Bereit. Wähle einen Player.</string>
-    <string name="play_infohash">Das ist ein Infohash. Links und eingefügter Text brauchen eine Inhalts-ID; nutze die Suche, um Streams per Infohash abzuspielen.</string>
+    <string name="play_infohash">Nutze die Suche, um Streams per Infohash abzuspielen.</string>
     <string name="state_error">Engine-Fehler</string>
-    <string name="play_no_id">Keine Inhalts-ID gefunden.</string>
+    <string name="play_no_id">Kein gültiger Link oder keine gültige Inhalts-ID gefunden.</string>
     <string name="play_engine_failed">Die Engine läuft nicht: %1$s</string>
     <string name="play_lan_hint">Für andere Geräte muss der LAN-Zugriff unter Engines an sein.</string>
     <string name="settings_cast">An Fernseher senden (DLNA)</string>
@@ -212,9 +212,9 @@
     <string name="action_find_streams">Streams finden</string>
     <string name="action_clear_recent">Leeren</string>
     <string name="play_section">ID abspielen</string>
-    <string name="play_hint">Inhalts-ID oder acestream://-Link</string>
-    <string name="play_input_help">Füge eine 40-stellige Inhalts-ID oder einen acestream://-Link ein. Suchergebnisse werden per Infohash abgespielt.</string>
-    <string name="play_input_invalid">Das ist weder eine Inhalts-ID noch ein acestream://-Link.</string>
+    <string name="play_hint">Inhalts-ID oder acestream://- oder tvbus://-Link</string>
+    <string name="play_input_help">Füge eine 40-stellige Inhalts-ID oder einen acestream://- oder tvbus://-Link ein. Suchergebnisse werden per Infohash abgespielt.</string>
+    <string name="play_input_invalid">Das ist weder eine Inhalts-ID noch ein acestream://- noch tvbus://-Link.</string>
     <string name="paste_empty">Die Zwischenablage enthält keinen Text.</string>
     <string name="streams_title">Läuft gerade</string>
     <string name="recent_title">Zuletzt abgespielt</string>
@@ -232,6 +232,13 @@
     </plurals>
     <string name="stream_buffer">%.1f s gepuffert</string>
     <string name="recent_menu_play">Abspielen</string>
+    <string name="recent_menu_share_link">Link teilen</string>
+    <string name="settings_tvbus">TVBus aktivieren</string>
+    <string name="settings_tvbus_summary">Experimentell. Beim Abspielen kontaktiert die Engine den Vermittlungsserver des Kanals, meist über unverschlüsseltes HTTP, und Peers über TCP und UDP. Sie sehen deine öffentliche IP-Adresse. Bei aktivem Seeding lädst du auch Daten hoch.</string>
+    <string name="tvbus_version">TVBus erfordert Engine v%1$s oder neuer.</string>
+    <string name="tvbus_local_off">Aktiviere TVBus in den lokalen Engine-Einstellungen und starte die Engine neu.</string>
+    <string name="tvbus_unavailable">TVBus ist deaktiviert oder wird von dieser Engine nicht unterstützt.</string>
+    <string name="tvbus_unknown">TVBus-Unterstützung konnte nicht geprüft werden. Versuche es erneut.</string>
     <string name="recent_menu_copy_link">Link kopieren</string>
     <string name="recent_menu_copy">ID kopieren</string>
     <string name="recent_menu_remove">Aus Verlauf entfernen</string>

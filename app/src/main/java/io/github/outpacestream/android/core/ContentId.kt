@@ -1,9 +1,11 @@
 package io.github.outpacestream.android.core
 
-/** Pulls an AceStream content id out of a link, a shared message or a pasted string. */
+/** Pulls an AceStream content id or TVBus address out of a link, a shared message or a pasted string. */
 object ContentId {
     sealed interface Result {
-        data class Id(val hex: String) : Result
+        data class Id(val ref: StreamRef) : Result {
+            constructor(hex: String) : this(StreamRef.contentId(hex))
+        }
 
         /** The text names an infohash, which the app does not hand off. */
         data object Infohash : Result
@@ -20,7 +22,15 @@ object ContentId {
     private val percentEscape = Regex("%($HEX{2})")
     private val bareId = Regex("(?<!$HEX)($HEX{40})(?!$HEX)")
 
+    private val tvBusScheme = Regex("""(?i)(?<![\w+.-])tvbus://""")
+
     fun extract(text: String): Result {
+        // Keep the raw authority intact. Never reinterpret a malformed TVBus link as bare hex.
+        tvBusScheme.find(text)?.let { scheme ->
+            val end = whitespace.find(text, scheme.range.last + 1)?.range?.first ?: text.length
+            val link = text.substring(scheme.range.first, end).trimEnd('.', ',', ';', '!', ')', ']', '>', '"')
+            return StreamRef.parse(link)?.let { Result.Id(it) } ?: Result.None
+        }
         // A getstream link reads as it does when opened; any id in the text still wins over an infohash.
         var getstreamInfohash = false
         for (token in text.split(whitespace)) {

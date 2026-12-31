@@ -79,7 +79,7 @@ class CastActivity : Activity() {
         intent.getStringExtra(EXTRA_NAME)?.takeIf { it.isNotBlank() }?.let {
             findViewById<TextView>(R.id.name).apply { text = it; visibility = View.VISIBLE }
         }
-        findViewById<TextView>(R.id.ref).text = getString(R.string.play_ref, kindLabel(ref), ref.hex)
+        findViewById<TextView>(R.id.ref).text = getString(R.string.play_ref, kindLabel(ref), ref.id)
         refresh.setOnClickListener { load(refresh = true) }
         stop.setOnClickListener { EngineController.stopCast() }
         shownEnd = EngineController.castEnded
@@ -248,7 +248,11 @@ class CastActivity : Activity() {
 
     private fun showCastError(error: CastError) {
         val remote = remoteName()
-        setStatus(castErrorText(error, remote))
+        if (ref.kind == StreamRef.Kind.TvBus && error.failure == CastFailure.UnknownNetwork) {
+            setStatus(getString(R.string.tvbus_unavailable))
+        } else {
+            setStatus(castErrorText(error, remote))
+        }
         // On this device's engine a loopback bind is the LAN setting; offer the same fix as the gate.
         if (remote == null && error.failure == CastFailure.LoopbackBind) {
             showAction(R.string.cast_lan_turn_on) { CastSetup.confirmLan(this) { begin() } }
@@ -298,7 +302,7 @@ class CastActivity : Activity() {
 
         fun intent(context: Context, ref: StreamRef, name: String?): Intent =
             Intent(context, CastActivity::class.java)
-                .putExtra(EXTRA_REF, ref.selector)
+                .putExtra(EXTRA_REF, ref.key)
                 .apply { if (!name.isNullOrBlank()) putExtra(EXTRA_NAME, name) }
 
         /**

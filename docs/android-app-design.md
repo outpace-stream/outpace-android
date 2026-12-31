@@ -12,7 +12,7 @@ especially on Android TV, where there is no comfortable terminal at all.
 
 The app is a thin, installable wrapper that makes Outpace a normal Android citizen: install an
 APK, press start, and the engine runs in the background on `127.0.0.1:6878`. Its second job is
-to turn a content id or `acestream://` link into playback in whatever player the user already
+to turn a content id, `acestream://` link or `tvbus://` link into playback in whatever player the user already
 has (VLC, MX Player, Just Player, Kodi), without the user ever seeing or copying a URL.
 
 It must work equally well on a phone and on an Android TV box.
@@ -22,7 +22,7 @@ It must work equally well on a phone and on an Android TV box.
 1. Start, stop and supervise the Outpace engine on the device, without root and without Termux.
 2. Keep the engine alive in the background reliably (foreground service).
 3. Show whether the engine is healthy and which streams are active.
-4. Accept a content id or `acestream://` link from link taps, the system share sheet, a paste
+4. Accept a content id, `acestream://` link or `tvbus://` link from link taps, the system share sheet, a paste
    box, or a recent-streams list, and hand the stream to an external player.
 5. Expose a small set of engine settings through a UI, mapped to existing `OUTPACE_*`
    environment variables.
@@ -126,7 +126,7 @@ It must work equally well on a phone and on an Android TV box.
   `GET /streams` (suggested every 30 s) to drive the notification, the wake lock and idle
   auto-stop; the engine has no push signal, and a localhost request every 30 s is negligible.
   One bounded exception: after a hand-off to a player, the service follows that stream's start
-  with one `GET /streams/ace/<id>/status` a second (each with a 1 s deadline) until `playing`,
+  with one `GET /streams/<network>/<id>/status` a second (each with a 1 s deadline) until `playing`,
   `failed` or 90 s, even with no screen visible, so the notification can say why a start failed.
   A second bounded exception: while a DLNA cast is active (feature 12), the service polls that
   cast's `/cast/targets/<id>/status` every 30 s, or every 3 s while the cast screen is visible.
@@ -189,9 +189,9 @@ Settings starts with the engine, then the app's own settings:
 Home holds:
 
 - Big start/stop control and current state.
-- Active streams from `GET /streams`, which returns `network`, `id` (prefixed, `cid:<hex>` or
-  `ih:<hex>`), `clients` and `metadata` (`title`, `bitrate`, `categories`). Show title, bitrate
-  and clients. Peers come only from `GET /streams/ace/<id>/status`, one request per stream; fetch
+- Active streams from `GET /streams`, which returns `network`, `id` (`cid:<hex>` or `ih:<hex>`
+  for Ace Stream, bare base58 for TVBus), `clients` and `metadata` (`title`, `bitrate`, `categories`). Show title, bitrate
+  and clients. Peers come only from `GET /streams/<network>/<id>/status`, one request per stream; fetch
   it only for a stream the user opens, not on every poll.
 - The base URL players should use (`http://127.0.0.1:6878`, or the LAN address when LAN access
   is on).
@@ -218,6 +218,7 @@ Each maps to an existing variable; see `docs/wiki/Environment-Variables.md` for 
 | Descriptor relay (engine 1.5.0+) | `OUTPACE_RESOLVERS` with an optional bearer token via `token-env` | off |
 | AceStream-compatible API | `OUTPACE_ACE_COMPAT` | on (stored as `ace_compat_v2`, so the old stored default does not carry over) |
 | Stream search | `OUTPACE_COMPAT_ACESTREAM_SERVICES` | off |
+| Enable TVBus (experimental) | `OUTPACE_ENABLE_TVBUS=1` on supported local versions | off |
 | AceStream identity | `OUTPACE_ACESTREAM_IDENTITY` (engine 1.1.0 and later, hidden below) | off, variable omitted |
 | Cast to TVs (DLNA) | `OUTPACE_ENABLE_CAST` (engine 1.2.0+, needs LAN access) | off |
 | Start on boot | app only | on for TV, off for phone |
@@ -238,12 +239,12 @@ out of logs, and reuse the existing restart banner. The engine performs all look
 An "advanced" free-form list of extra `KEY=value` variables is the builder's call; if added, it
 only accepts `OUTPACE_*` keys.
 
-### 4. Play a content id in an external player
+### 4. Play a stream in an external player
 
 Entry points, all leading to the same flow:
 
 - **Link taps:** intent filter for the `acestream` scheme (`acestream://<id>` and
-  `acestream:?content_id=<id>`).
+  `acestream:?content_id=<id>`) and the `tvbus` scheme. Read the raw intent data string to preserve case.
 - **Compat links from other apps:** `ACTION_VIEW` for `http://127.0.0.1:<port>/ace/getstream` or
   `http://localhost:<port>/ace/getstream` (exact path, with or without a trailing slash),
   declared both untyped and with `video/*` (Android
@@ -254,28 +255,31 @@ Entry points, all leading to the same flow:
   intent for it is a domain-verification intent whatever its MIME type. When there is more than
   one candidate, Outpace (unapproved) is dropped in favour of browsers and match-all-web players.
   `localhost` fails that pattern and is not filtered, and explicit (package) intents are not filtered either.
-- **Share sheet:** `ACTION_SEND` with `text/plain`. The app extracts the first content id from the
-  text: an `acestream://<id>` or `acestream:?content_id=<id>` link, or a bare 40-hex string (the
+- **Share sheet:** `ACTION_SEND` with `text/plain`. The app accepts a `tvbus://<id>` link or an Ace Stream
+  content id from the text: an `acestream://<id>` or `acestream:?content_id=<id>` link, or a bare 40-hex string (the
   engine also treats bare hex as a content id).
 - **Paste box** on the main screen.
 - **Recent streams:** the last 12 streams the user played, stored locally with their kind
-  (`cid:` or `ih:`) and the name they were shown under, one click to replay. Essential on TV,
+  (`cid:`, `ih:` or `tvbus://`) and the name they were shown under, one click to replay. Essential on TV,
   where typing is painful. The user can clear the list or remove one entry (long press). The
-  same long-press menu copies an entry as an `acestream://<id>` link or as the bare id; infohash
+  same long-press menu copies the bare id and can copy or share the network link. Infohash
   entries offer only the id.
 - **Search results** (feature 9), which pass an explicit `ih:` selector.
 
-Links, shared text and the paste box accept content ids only. A bare 40-hex string cannot be told
+For Ace Stream, links, shared text and the paste box accept content ids only. A bare 40-hex string cannot be told
 apart from an infohash, so it is treated as a content id, matching the engine. Explicit infohash
 forms (`acestream:?infohash=`, `magnet:` links) are rejected with a short explanation. Infohashes
 reach playback only as typed selectors from the app's own screens, never by guessing from hex.
 
 Flow:
 
-1. Validate the id (40 hex characters).
+1. Validate the id (40 hex characters for Ace Stream, case-sensitive base58 for TVBus, at most
+   512 characters including `tvbus://`). Local TVBus playback requires `TVBUS_MIN_VERSION`
+   (provisionally 1.8.0) and the setting in effect at engine start.
 2. If the engine is not running, start it and wait for `/healthz` (bounded by the start timeout).
-3. Build `http://127.0.0.1:<port>/streams/ace/cid:<id>` (or `ih:<infohash>` for a search result,
-   or the LAN address, see below).
+3. For remote TVBus playback, check `GET /networks` once with a three-second deadline. A failed
+   check leaves availability unknown. Use the selected engine’s `/streams/tvbus/<id>` route
+   for TVBus or `/streams/ace/cid:<id>` for Ace Stream (`ih:<infohash>` for a search result).
 4. Fire `ACTION_VIEW` with that URI and MIME type `video/mp2t`, through the system chooser so the
    user can pick a player and tick "always". The chooser never offers Outpace itself:
    `EXTRA_EXCLUDE_COMPONENTS` on API 24+, and below that a chooser built from the other apps'
@@ -298,14 +302,14 @@ Flow:
 5. Follow the start (feature 4a below).
 
 Secondary actions on the same screen: **Copy URL**, **Share URL** (plain text, for sending to
-another device), and **Open as HLS** (`/streams/ace/<id>.m3u8`, MIME
+another device), and **Open as HLS** (`/streams/<network>/<id>.m3u8`, MIME
 `application/vnd.apple.mpegurl`), for players that prefer HLS.
 
 URL host rule: hand-offs to a player on this device always use `127.0.0.1`. "Copy URL" and
 "Share URL" use the device's LAN address when LAN access is on, and `127.0.0.1` otherwise, with a
 hint that other devices need LAN access enabled.
 
-Live vs VOD: the native live route is `/streams/ace/<id>`; VOD content uses
+Live vs VOD: the native Ace Stream live route is `/streams/ace/<id>`; VOD content uses
 `/vod/ace/cid:<id>`. The app cannot tell which a content id is before resolving it. v1 targets
 live content. Whether to add VOD in v1 depends on what the live route returns for a VOD id;
 see "Left to the builder".
@@ -452,6 +456,7 @@ DLNA/UPnP media renderers and tell one to play a live stream (`/cast/` routes, o
 - **Play on TV:** from the play screen, or a long press on a Now playing row. A non-exported
   `CastActivity` lists `GET /cast/targets` (cached 60 s by the engine; **Search again** sends
   `?refresh=1`) and sends `POST /cast/targets/<id>/play` with `{"network":"ace","id":"<selector>"}`
+  or `{"network":"tvbus","id":"<id>"}`
   with an 80 s deadline (engine 1.2.0's worst case is 50 s of renderer requests after the stream
   starts). The service sends `play` and `stop` in order on one thread, so a Stop pressed after a
   pick also stops what that pick started, and an accepted cast is tracked even if the screen

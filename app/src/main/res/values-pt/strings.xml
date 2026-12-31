@@ -40,9 +40,9 @@
     <string name="play_copied">URL copiada</string>
     <string name="play_preparing">Iniciando o motor</string>
     <string name="play_ready">Pronto. Escolha um player.</string>
-    <string name="play_infohash">Isso é um infohash. Links e texto colado precisam de um ID de conteúdo; use Buscar para reproduzir streams por infohash.</string>
+    <string name="play_infohash">Use Buscar para reproduzir streams por infohash.</string>
     <string name="state_error">Erro do motor</string>
-    <string name="play_no_id">Nenhum ID de conteúdo encontrado.</string>
+    <string name="play_no_id">Nenhum link ou ID de conteúdo válido encontrado.</string>
     <string name="play_engine_failed">O motor não está em execução: %1$s</string>
     <string name="play_lan_hint">Para usar em outros dispositivos, ative o acesso pela LAN em Motores.</string>
     <string name="settings_cast">Transmitir para TVs (DLNA)</string>
@@ -217,9 +217,9 @@
     <string name="action_find_streams">Buscar streams</string>
     <string name="action_clear_recent">Limpar</string>
     <string name="play_section">Reproduzir um ID</string>
-    <string name="play_hint">ID de conteúdo ou link acestream://</string>
-    <string name="play_input_help">Cole um ID de conteúdo de 40 caracteres ou um link acestream://. Resultados da busca são reproduzidos por infohash.</string>
-    <string name="play_input_invalid">Isso não é um ID de conteúdo nem um link acestream://.</string>
+    <string name="play_hint">ID de conteúdo ou link acestream:// ou tvbus://</string>
+    <string name="play_input_help">Cole um ID de conteúdo de 40 caracteres ou um link acestream:// ou tvbus://. Resultados da busca são reproduzidos por infohash.</string>
+    <string name="play_input_invalid">Isso não é um ID de conteúdo nem um link acestream:// nem tvbus://.</string>
     <string name="paste_empty">A área de transferência não tem texto.</string>
     <string name="streams_title">Reproduzindo agora</string>
     <string name="recent_title">Reproduzidos recentemente</string>
@@ -239,6 +239,13 @@
     </plurals>
     <string name="stream_buffer">%.1f s em buffer</string>
     <string name="recent_menu_play">Reproduzir</string>
+    <string name="recent_menu_share_link">Compartilhar link</string>
+    <string name="settings_tvbus">Ativar TVBus</string>
+    <string name="settings_tvbus_summary">Experimental. Ao reproduzir um canal, o mecanismo contata o intermediário, geralmente por HTTP sem criptografia, e os pares por TCP e UDP. Eles veem seu IP público. Com a semeadura ativa, você também envia dados.</string>
+    <string name="tvbus_version">O TVBus requer o mecanismo v%1$s ou mais recente.</string>
+    <string name="tvbus_local_off">Ative o TVBus nas configurações do mecanismo local e reinicie o mecanismo.</string>
+    <string name="tvbus_unavailable">O TVBus está desativado ou não é compatível com este mecanismo.</string>
+    <string name="tvbus_unknown">Não foi possível verificar o suporte ao TVBus. Tente novamente.</string>
     <string name="recent_menu_copy_link">Copiar link</string>
     <string name="recent_menu_copy">Copiar ID</string>
     <string name="recent_menu_remove">Remover dos recentes</string>

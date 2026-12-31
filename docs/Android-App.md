@@ -196,7 +196,7 @@ trust.
 
 You can start playback from:
 
-- **A link.** Tap an `acestream://<id>` or `acestream:?content_id=<id>` link in a browser or chat
+- **A link.** Tap an `acestream://<id>`, `acestream:?content_id=<id>` or [TVBus](#tvbus) link in a browser or chat
   app and choose Outpace.
 - **Another app.** Apps and add-ons that open streams through a local AceStream-compatible engine
   (`http://127.0.0.1:6878/ace/getstream?id=<id>`, or `localhost`) can open them in Outpace: pick
@@ -212,14 +212,14 @@ You can start playback from:
   Android does not treat `localhost` as a web domain. A link that names Outpace's package or
   activity directly is also unaffected. Outpace does not yet have a confirmed setting that
   approves it for `127.0.0.1`.
-- **The share menu.** Share text that contains a content id or an `acestream:` link to Outpace.
+- **The share menu.** Share text that contains a content id, an `acestream:` link or a `tvbus://` link to Outpace.
 - **Home.** Paste a content id or link into the box and press the play button beside it. On
   phones, the clipboard button fills the box from the clipboard.
 - **Search.** Find a stream by name and press its **Play** button; see [Search](#search).
 - **Recently played.** Home lists the last 12 streams you played, with their names when known.
   This is the easy way to replay on a TV remote. **Clear** forgets them. Long press a row's
-  **Play** button for more: **Copy link** copies an `acestream://` link that opens the stream in
-  another app or in Outpace on another device, **Copy id** copies the bare 40-hex id, and
+  **Play** button for more: **Copy link** and **Share link** use `acestream://` or `tvbus://` so
+  another device can use its own engine. **Copy id** copies the bare id, and
   **Remove from recent** forgets just that one. Streams played from search have no link, only
   their infohash to copy.
 - **Now playing.** While the engine runs, Home lists what it is playing, with the title, the
@@ -243,7 +243,7 @@ straight to your favourite player next time. Outpace never lists itself in that 
   device. To play on another device, turn on **Allow LAN access** first; the copied URL then
   uses this device's LAN address instead of `127.0.0.1`.
 
-Links, shared text and the paste box take content ids only. Infohashes and magnet links pasted or
+For Ace Stream, links, shared text and the paste box take content ids only. Infohashes and magnet links pasted or
 shared there, and `getstream` links with `infohash=`, are rejected; to play by infohash, use Search. A bare 40-character hex string is
 treated as a content id, as the engine does.
 
@@ -267,6 +267,24 @@ count and, when it stays at zero for 20 seconds, "No peers yet. This stream may 
 same works with a remote engine.
 
 The app plays live streams. VOD content ids are not handled yet.
+
+## TVBus
+
+[TVBus](https://github.com/outpace-stream/outpace-engine/wiki/TVBus) is experimental and off by
+default. Only public, unencrypted channels work. Engine releases through v1.7.0 lack TVBus.
+
+- **Local engine.** On supported versions, go to **Settings > Local engine > Peers**, turn on
+  **Enable TVBus** and restart the engine. The app currently shows the switch from v1.8.0.
+- **Remote engine.** Enable TVBus on that engine and restart it. When you open a TVBus link,
+  Outpace checks `/networks` once. If it cannot check, try again when the engine is reachable.
+
+Open, paste or share a complete `tvbus://<id>` link. Keep the case of the id. Use **Recently
+played** or **Now playing** to reopen a channel. **Play on TV** works through the engine’s DLNA
+support. Search, VOD and AceStream-compatible links do not support TVBus.
+
+Playing contacts the channel’s broker, usually over unencrypted HTTP, and peers over TCP and
+UDP. They see the engine device’s public IP address. With seeding on, the engine also uploads.
+Treat the address as private and remove it from any logs you share.
 
 ## Play on TV (DLNA)
 
@@ -396,6 +414,7 @@ default. **Start on boot** and **Stop when idle** are further down Settings, und
 | AceStream-compatible API | On | [`OUTPACE_ACE_COMPAT`](https://github.com/outpace-stream/outpace-engine/wiki/Playing-Streams#acestream-compatible-api). Serves `/ace/getstream` and `/server/api` for apps and playlists written for AceStream. App 1.1.0 and older had it off by default; updating turns it on once, and you can turn it off again. |
 | Cast to TVs (DLNA) | Off | [`OUTPACE_ENABLE_CAST`](https://github.com/outpace-stream/outpace-engine/wiki/Casting)`=true`, set only when on. Shown for engine v1.2.0 or newer. Needs **Allow LAN access**; see [Play on TV](#play-on-tv-dlna). |
 | Stream search | Off | [`OUTPACE_COMPAT_ACESTREAM_SERVICES`](https://github.com/outpace-stream/outpace-engine/wiki/Stream-Search). Sends queries and your IP address to AceStream's public index over plain HTTP. |
+| Enable TVBus | Off | `OUTPACE_ENABLE_TVBUS=1` when enabled. See [TVBus](#tvbus). |
 | AceStream identity | Off | [`OUTPACE_ACESTREAM_IDENTITY`](https://github.com/outpace-stream/outpace-engine/wiki/Engine-Camouflage)`=true`, set only when on. Shown only for engine v1.1.0 or newer. Peers, trackers, the catalog and (with **Stream search** on) search see the official AceStream Linux engine profile instead of Outpace. The first start with it on stores a device id (`acestream-device-id`) in the app's private data, which uninstalling removes. The engine makes one HTTPS lookup to RIPEstat (`stat.ripe.net`) for this device's network and country after two peers report the same public address. If the engine cannot derive its hardware key, it stops at startup and the error shows in Logs. |
 | Start on boot (Settings tab) | On for TV, off for phones | Starts this device's engine when the device boots. A remote engine connects when the app opens instead. |
 | Stop when idle (Settings tab) | On for phones, off for TV | Stops this device's engine after 10 minutes with no streams, to save battery. A remote connection is never stopped for being idle. |

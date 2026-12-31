@@ -46,9 +46,9 @@
     <string name="play_copied">تم نسخ الرابط</string>
     <string name="play_preparing">جارٍ تشغيل المحرك</string>
     <string name="play_ready">جاهز. اختر مشغّلًا.</string>
-    <string name="play_infohash">هذا infohash. تحتاج الروابط والنصوص الملصقة إلى معرّف محتوى؛ استخدم البحث لتشغيل البث عبر infohash.</string>
+    <string name="play_infohash">استخدم البحث للتشغيل عبر infohash.</string>
     <string name="state_error">خطأ في المحرك</string>
-    <string name="play_no_id">لم يُعثر على معرّف محتوى.</string>
+    <string name="play_no_id">لم يُعثر على رابط بث أو معرّف محتوى صالح.</string>
     <string name="play_engine_failed">المحرك لا يعمل: %1$s</string>
     <string name="play_lan_hint">تحتاج الأجهزة الأخرى إلى تفعيل الوصول عبر الشبكة المحلية في المحركات.</string>
     <string name="settings_cast">البث إلى أجهزة التلفاز (DLNA)</string>
@@ -232,9 +232,9 @@
     <string name="action_find_streams">البحث عن بث</string>
     <string name="action_clear_recent">مسح</string>
     <string name="play_section">تشغيل معرّف</string>
-    <string name="play_hint">معرّف محتوى أو رابط acestream://&#x200E;</string>
-    <string name="play_input_help">الصق معرّف محتوى من 40 حرفًا أو رابط acestream://&#x200E;. تُشغَّل نتائج البحث عبر infohash.</string>
-    <string name="play_input_invalid">هذا ليس معرّف محتوى ولا رابط acestream://&#x200E;.</string>
+    <string name="play_hint">معرّف محتوى أو رابط acestream://&#x200E; أو tvbus://&#x200E;</string>
+    <string name="play_input_help">الصق معرّف محتوى من 40 حرفًا أو رابط acestream://&#x200E; أو tvbus://&#x200E;. تُشغَّل نتائج البحث عبر infohash.</string>
+    <string name="play_input_invalid">هذا ليس معرّف محتوى ولا رابط acestream://&#x200E; ولا tvbus://&#x200E;.</string>
     <string name="paste_empty">لا تحتوي الحافظة على نص.</string>
     <string name="streams_title">قيد التشغيل الآن</string>
     <string name="recent_title">شُغّل مؤخرًا</string>
@@ -260,6 +260,13 @@
     </plurals>
     <string name="stream_buffer">%.1f ث في المخزن المؤقت</string>
     <string name="recent_menu_play">تشغيل</string>
+    <string name="recent_menu_share_link">مشاركة الرابط</string>
+    <string name="settings_tvbus">تفعيل TVBus</string>
+    <string name="settings_tvbus_summary">ميزة تجريبية. عند تشغيل قناة يتصل المحرك بوسيطها عادةً عبر HTTP غير مشفر، وبالأقران عبر TCP وUDP. يرون عنوان IP العام لجهازك. عند تفعيل المشاركة، ترفع البيانات أيضًا.</string>
+    <string name="tvbus_version">يتطلب TVBus إصدار المحرك v%1$s أو أحدث.</string>
+    <string name="tvbus_local_off">فعّل TVBus في إعدادات المحرك المحلي ثم أعد تشغيل المحرك.</string>
+    <string name="tvbus_unavailable">TVBus معطّل أو غير مدعوم في هذا المحرك.</string>
+    <string name="tvbus_unknown">تعذّر التحقق من دعم TVBus. حاول مجددًا.</string>
     <string name="recent_menu_copy_link">نسخ الرابط</string>
     <string name="recent_menu_copy">نسخ المعرّف</string>
     <string name="recent_menu_remove">إزالة من الأخيرة</string>

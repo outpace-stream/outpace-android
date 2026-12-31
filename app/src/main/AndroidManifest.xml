@@ -85,6 +85,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="acestream" />
+                <data android:scheme="tvbus" />
             </intent-filter>
             <!-- Other apps' links to a local AceStream-compatible engine
                  (http://127.0.0.1:<port>/ace/getstream?id=<content id>). Android matches a typed
@@ -122,7 +123,7 @@
 
         <!-- In-app entry to PlayActivity. Not exported, so only this app can pass a typed stream
              (an infohash from search, or a name) through it; the exported PlayActivity reads content
-             ids from links and shared text only. -->
+             ids and TVBus links from external input. -->
         <activity-alias
             android:name=".ui.InAppPlayActivity"
             android:exported="false"

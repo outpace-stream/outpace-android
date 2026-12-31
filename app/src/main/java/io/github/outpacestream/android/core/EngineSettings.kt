@@ -27,6 +27,7 @@ data class EngineSettings(
     val cast: Boolean = false,
     /** A user-provided open resolver for descriptor lookups (engine 1.5.0 and later). */
     val descriptorRelay: DescriptorRelay? = null,
+    val tvBus: Boolean = false,
 ) {
     /** Whether the next start sends peer traffic through [proxy] at all, on an engine that supports it. */
     fun proxyOn(proxySupported: Boolean): Boolean = proxySupported && proxy != null && proxyMode != ProxyMode.OFF
@@ -46,6 +47,7 @@ data class EngineSettings(
         cacheDir: String,
         proxySupported: Boolean = true,
         resolverSupported: Boolean = false,
+        tvBusSupported: Boolean = false,
     ): Map<String, String> = linkedMapOf<String, String>(
         "OUTPACE_BIND" to "${if (lan) "0.0.0.0" else Endpoint.LOOPBACK_HOST}:$port",
         "OUTPACE_DATA_DIR" to dataDir,
@@ -70,6 +72,7 @@ data class EngineSettings(
             put("OUTPACE_PROXY", proxy!!.url())
             put("OUTPACE_PROXY_MODE", proxyMode.wire!!)
         }
+        if (tvBusSupported && tvBus) put("OUTPACE_ENABLE_TVBUS", "1")
         if (cast) put("OUTPACE_ENABLE_CAST", "true")
         if (resolverSupported && descriptorRelay != null) {
             val token = descriptorRelay.token
@@ -82,6 +85,10 @@ data class EngineSettings(
     }
 
     companion object {
+        const val TVBUS_MIN_VERSION = "1.8.0"
+
+        fun tvBusSupported(version: String) = Releases.compareVersions(version, TVBUS_MIN_VERSION) >= 0
+
         const val DEFAULT_PORT = 6878
         const val DEFAULT_PEER_PORT = 8621
 

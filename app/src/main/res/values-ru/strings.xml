@@ -42,9 +42,9 @@
     <string name="play_copied">URL скопирован</string>
     <string name="play_preparing">Запуск движка</string>
     <string name="play_ready">Готово. Выберите плеер.</string>
-    <string name="play_infohash">Это infohash. Для ссылок и вставленного текста нужен идентификатор контента; трансляции по infohash запускаются через Поиск.</string>
+    <string name="play_infohash">Для воспроизведения по infohash используйте Поиск.</string>
     <string name="state_error">Ошибка движка</string>
-    <string name="play_no_id">Идентификатор контента не найден.</string>
+    <string name="play_no_id">Не найдено действительной ссылки или идентификатора контента.</string>
     <string name="play_engine_failed">Движок не запущен: %1$s</string>
     <string name="play_lan_hint">Другим устройствам нужен включённый доступ из локальной сети в разделе Движки.</string>
     <string name="settings_cast">Вывод на телевизоры (DLNA)</string>
@@ -222,9 +222,9 @@
     <string name="action_find_streams">Найти трансляции</string>
     <string name="action_clear_recent">Очистить</string>
     <string name="play_section">Открыть по идентификатору</string>
-    <string name="play_hint">Идентификатор контента или ссылка acestream://</string>
-    <string name="play_input_help">Вставьте 40-символьный идентификатор контента или ссылку acestream://. Результаты поиска открываются по infohash.</string>
-    <string name="play_input_invalid">Это не идентификатор контента и не ссылка acestream://.</string>
+    <string name="play_hint">Идентификатор контента или ссылка acestream:// или tvbus://</string>
+    <string name="play_input_help">Вставьте 40-символьный идентификатор контента или ссылку acestream:// или tvbus://. Результаты поиска открываются по infohash.</string>
+    <string name="play_input_invalid">Это не идентификатор контента и не ссылка acestream:// и не tvbus://.</string>
     <string name="paste_empty">В буфере обмена нет текста.</string>
     <string name="streams_title">Сейчас идёт</string>
     <string name="recent_title">Недавние</string>
@@ -246,6 +246,13 @@
     </plurals>
     <string name="stream_buffer">%.1f с в буфере</string>
     <string name="recent_menu_play">Смотреть</string>
+    <string name="recent_menu_share_link">Поделиться ссылкой</string>
+    <string name="settings_tvbus">Включить TVBus</string>
+    <string name="settings_tvbus_summary">Экспериментальная функция. При воспроизведении движок связывается с посредником канала, обычно по незашифрованному HTTP, и с пирами по TCP и UDP. Они видят ваш публичный IP-адрес. При включённой раздаче вы также отправляете данные.</string>
+    <string name="tvbus_version">Для TVBus нужен движок v%1$s или новее.</string>
+    <string name="tvbus_local_off">Включите TVBus в настройках локального движка и перезапустите его.</string>
+    <string name="tvbus_unavailable">TVBus отключён или не поддерживается этим движком.</string>
+    <string name="tvbus_unknown">Не удалось проверить поддержку TVBus. Повторите попытку.</string>
     <string name="recent_menu_copy_link">Копировать ссылку</string>
     <string name="recent_menu_copy">Копировать идентификатор</string>
     <string name="recent_menu_remove">Удалить из недавних</string>

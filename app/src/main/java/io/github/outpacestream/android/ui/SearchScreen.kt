@@ -337,7 +337,7 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
             play.contentDescription = host.getString(R.string.action_play) + " " + (name ?: "")
             play.setOnClickListener { host.play(item.ref, name) }
             play.setOnLongClickListener {
-                host.copyText("id", item.ref.hex)
+                host.copyText("id", item.ref.id)
                 host.toast(host.getString(R.string.id_copied))
                 true
             }

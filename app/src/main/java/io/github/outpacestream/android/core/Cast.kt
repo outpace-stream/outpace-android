@@ -26,8 +26,9 @@ enum class CastFailure {
     Disabled,
     UnknownTarget,
 
-    /** `invalid_request`, `invalid_id` or `unknown_network`: the request itself was rejected. */
+    /** `invalid_request`, `invalid_id`: the request itself was rejected. */
     InvalidRequest,
+    UnknownNetwork,
     LoopbackBind,
     UnsupportedBind,
     StreamNotFound,
@@ -49,7 +50,8 @@ enum class CastFailure {
         fun fromCode(status: Int, code: String?): CastFailure = when (code) {
             null, "" -> if (status == 404) Disabled else Other
             "unknown_target" -> UnknownTarget
-            "invalid_request", "invalid_id", "unknown_network" -> InvalidRequest
+            "invalid_request", "invalid_id" -> InvalidRequest
+            "unknown_network" -> UnknownNetwork
             "loopback_bind" -> LoopbackBind
             "unsupported_bind" -> UnsupportedBind
             "stream_not_found" -> StreamNotFound
@@ -108,7 +110,7 @@ object CastJson {
     }
 
     /** The `play` request body. The engine accepts the prefixed selector, so `ih:` works too. */
-    fun playBody(ref: StreamRef): String = JSONObject().put("network", "ace").put("id", ref.selector).toString()
+    fun playBody(ref: StreamRef): String = JSONObject().put("network", ref.network).put("id", ref.selector).toString()
 
     private fun JSONObject.text(key: String): String? =
         if (has(key) && !isNull(key)) optString(key).trim().takeIf { it.isNotEmpty() } else null
@@ -234,7 +236,7 @@ object CastPlay {
      * TV playing, and the engine does not stop it (outpace-stream/outpace-engine#497).
      */
     fun resultOf(failure: CastFailure): CastPlayResult = when (failure) {
-        CastFailure.Disabled, CastFailure.UnknownTarget, CastFailure.InvalidRequest,
+        CastFailure.Disabled, CastFailure.UnknownTarget, CastFailure.InvalidRequest, CastFailure.UnknownNetwork,
         CastFailure.LoopbackBind, CastFailure.UnsupportedBind, CastFailure.Capacity,
         CastFailure.StreamNotFound, CastFailure.NoPeers, CastFailure.StreamUnavailable, CastFailure.Network,
         -> CastPlayResult.Refused
