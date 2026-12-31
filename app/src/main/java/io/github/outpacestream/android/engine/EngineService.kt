@@ -245,6 +245,7 @@ class EngineService : Service() {
                     cache.path,
                     proxySupported = EngineSettings.proxySupported(version),
                     resolverSupported = EngineSettings.resolverSupported(version),
+                    tvBusSupported = EngineSettings.tvBusSupported(version),
                 ))
             }.start()
         } catch (e: Exception) {
@@ -480,7 +481,7 @@ class EngineService : Service() {
     private fun watchTick(w: StartWatch, ref: StreamRef) {
         val endpoint = remote?.endpoint ?: Endpoint.loopback(port)
         val step = try {
-            val json = Http.getWithin(StreamUrls.status(endpoint, "ace", ref.selector), STATUS_REQUEST_MS)
+            val json = Http.getWithin(StreamUrls.status(endpoint, ref.network, ref.selector), STATUS_REQUEST_MS)
             w.status(StartStatusJson.parse(json), SystemClock.elapsedRealtime())
         } catch (e: HttpStatusException) {
             if (e.code == 404) w.notFound(SystemClock.elapsedRealtime()) else w.unreachable(SystemClock.elapsedRealtime())

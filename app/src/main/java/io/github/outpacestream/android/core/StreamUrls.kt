@@ -4,7 +4,7 @@ import java.net.URLEncoder
 
 /** URLs that reach an engine's HTTP API, on this device or on another one. */
 object StreamUrls {
-    fun live(e: Endpoint, ref: StreamRef): String = "${e.base}/streams/ace/${ref.selector}"
+    fun live(e: Endpoint, ref: StreamRef): String = "${e.base}/streams/${ref.network}/${ref.selector}"
 
     fun hls(e: Endpoint, ref: StreamRef): String = live(e, ref) + ".m3u8"
 
@@ -12,7 +12,7 @@ object StreamUrls {
 
     fun streams(e: Endpoint): String = "${e.base}/streams"
 
-    /** One stream's `/status`; `id` is the engine's prefixed id as `/streams` lists it. */
+    /** One stream's `/status`; `id` is the engine's selector as `/streams` lists it. */
     fun status(e: Endpoint, network: String, id: String): String = "${streams(e)}/${segment(network)}/${segment(id)}/status"
 
     /** The engine's opt-in stream-name search, `GET /search`. */

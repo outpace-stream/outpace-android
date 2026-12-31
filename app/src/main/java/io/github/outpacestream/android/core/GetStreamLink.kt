@@ -5,7 +5,7 @@ import java.net.URLDecoder
 /**
  * Reads the AceStream-compatible `http://127.0.0.1:<port>/ace/getstream?id=<content id>` links that
  * other apps fire at a local engine. Only `id=` and `content_id=` are read; an `infohash=` link is
- * reported as [ContentId.Result.Infohash] so the exported entry point keeps accepting content ids
+ * reported as [ContentId.Result.Infohash] so this compatibility route accepts content ids
  * only. The port is ignored: the app plays through its own engine whatever port the link names.
  */
 object GetStreamLink {

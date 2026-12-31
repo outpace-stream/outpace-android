@@ -1,42 +1,51 @@
 package io.github.outpacestream.android.core
 
-/**
- * A stream the engine can play, with an explicit selector kind. A content id plays as `cid:`,
- * an infohash (from search results) as `ih:`; the two are never guessed from bare hex.
- */
-data class StreamRef(val kind: Kind, val hex: String) {
-    enum class Kind(val prefix: String) {
-        ContentId("cid"),
-        Infohash("ih"),
+/** A typed stream. Only AceStream uses prefixed selectors on the wire. */
+data class StreamRef(val kind: Kind, val id: String) {
+    enum class Kind(val network: String, val prefix: String) {
+        ContentId("ace", "cid:"),
+        Infohash("ace", "ih:"),
+        TvBus("tvbus", "tvbus://"),
     }
 
     init {
-        require(ContentId.isValid(hex)) { "not a 40-character lowercase hex id" }
+        require(valid(kind, id))
     }
 
-    /** The engine's selector, as `/streams` lists it and the stream URL path uses it. */
-    val selector: String get() = "${kind.prefix}:$hex"
+    val network: String get() = kind.network
 
-    /**
-     * An `acestream://` link that opens this stream in a player app or in Outpace on another
-     * device. Null for an infohash: links carry content ids only, and the app rejects
-     * infohash links on the way in.
-     */
-    val link: String? get() = if (kind == Kind.ContentId) "acestream://$hex" else null
+    /** Self-contained for recents and internal intents, including older cid: and ih: entries. */
+    val key: String get() = kind.prefix + id
+    val selector: String get() = if (kind == Kind.TvBus) id else key
 
-    /** A short form for screens: the first and last few characters. */
-    val short: String get() = "${hex.take(6)}…${hex.takeLast(4)}"
+    val link: String? get() = when (kind) {
+        Kind.ContentId -> "acestream://$id"
+        Kind.Infohash -> null
+        Kind.TvBus -> key
+    }
+
+    val short: String get() = "${id.take(6)}…${id.takeLast(4)}"
 
     companion object {
-        fun contentId(hex: String) = StreamRef(Kind.ContentId, hex.lowercase())
+        private val base58 = Regex("[1-9A-HJ-NP-Za-km-z]+")
+        private fun valid(kind: Kind, id: String) = when (kind) {
+            Kind.TvBus -> id.length <= 512 - kind.prefix.length && base58.matches(id)
+            else -> ContentId.isValid(id)
+        }
 
+        fun contentId(hex: String) = StreamRef(Kind.ContentId, hex.lowercase())
         fun infohash(hex: String) = StreamRef(Kind.Infohash, hex.lowercase())
 
-        /** Reads a prefixed selector. Only `cid:` and `ih:` are accepted; bare hex is not. */
-        fun parse(selector: String): StreamRef? {
-            val kind = Kind.entries.firstOrNull { selector.startsWith(it.prefix + ":") } ?: return null
-            val hex = selector.substring(kind.prefix.length + 1)
-            return if (ContentId.isValid(hex)) StreamRef(kind, hex) else null
+        fun parse(key: String): StreamRef? {
+            val kind = Kind.entries.firstOrNull { key.startsWith(it.prefix, ignoreCase = it == Kind.TvBus) } ?: return null
+            val id = key.substring(kind.prefix.length)
+            return if (valid(kind, id)) StreamRef(kind, id) else null
+        }
+
+        fun fromEngine(network: String, selector: String): StreamRef? = when (network) {
+            "ace" -> parse(selector)?.takeIf { it.network == network }
+            "tvbus" -> if (valid(Kind.TvBus, selector)) StreamRef(Kind.TvBus, selector) else null
+            else -> null
         }
     }
 }

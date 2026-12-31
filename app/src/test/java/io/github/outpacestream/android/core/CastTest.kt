@@ -53,7 +53,7 @@ class CastTest {
         assertEquals(CastFailure.Network, f(502, "network"))
         assertEquals(CastFailure.InvalidRequest, f(400, "invalid_id"))
         assertEquals(CastFailure.InvalidRequest, f(400, "invalid_request"))
-        assertEquals(CastFailure.InvalidRequest, f(400, "unknown_network"))
+        assertEquals(CastFailure.UnknownNetwork, f(400, "unknown_network"))
         assertEquals(CastFailure.Other, f(400, "something_new"))
     }
 

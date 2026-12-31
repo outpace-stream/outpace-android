@@ -38,9 +38,9 @@
     <string name="play_copied">URL kopyalandı</string>
     <string name="play_preparing">Motor başlatılıyor</string>
     <string name="play_ready">Hazır. Bir oynatıcı seçin.</string>
-    <string name="play_infohash">Bu bir infohash. Bağlantılar ve yapıştırılan metin bir içerik kimliği gerektirir; yayınları infohash ile oynatmak için Arama\'yı kullanın.</string>
+    <string name="play_infohash">Infohash ile oynatmak için Arama özelliğini kullanın.</string>
     <string name="state_error">Motor hatası</string>
-    <string name="play_no_id">İçerik kimliği bulunamadı.</string>
+    <string name="play_no_id">Geçerli yayın bağlantısı veya içerik kimliği bulunamadı.</string>
     <string name="play_engine_failed">Motor çalışmıyor: %1$s</string>
     <string name="play_lan_hint">Diğer cihazlar için Motorlar bölümünde yerel ağ erişiminin açık olması gerekir.</string>
     <string name="settings_cast">TV\'lere aktar (DLNA)</string>
@@ -212,9 +212,9 @@
     <string name="action_find_streams">Yayın bul</string>
     <string name="action_clear_recent">Temizle</string>
     <string name="play_section">Kimlikle oynat</string>
-    <string name="play_hint">İçerik kimliği veya acestream:// bağlantısı</string>
-    <string name="play_input_help">40 karakterlik bir içerik kimliği veya acestream:// bağlantısı yapıştırın. Arama sonuçları infohash ile oynatılır.</string>
-    <string name="play_input_invalid">Bu bir içerik kimliği veya acestream:// bağlantısı değil.</string>
+    <string name="play_hint">İçerik kimliği veya acestream:// veya tvbus:// bağlantısı</string>
+    <string name="play_input_help">40 karakterlik bir içerik kimliği veya acestream:// veya tvbus:// bağlantısı yapıştırın. Arama sonuçları infohash ile oynatılır.</string>
+    <string name="play_input_invalid">Bu bir içerik kimliği veya acestream:// veya tvbus:// bağlantısı değil.</string>
     <string name="paste_empty">Panoda metin yok.</string>
     <string name="streams_title">Şimdi oynatılıyor</string>
     <string name="recent_title">Son oynatılanlar</string>
@@ -232,6 +232,13 @@
     </plurals>
     <string name="stream_buffer">%.1f sn arabellekte</string>
     <string name="recent_menu_play">Oynat</string>
+    <string name="recent_menu_share_link">Bağlantıyı paylaş</string>
+    <string name="settings_tvbus">TVBus özelliğini etkinleştir</string>
+    <string name="settings_tvbus_summary">Deneysel. Kanal oynatılırken aracı sunucuya genellikle şifresiz HTTP üzerinden, eşlere ise TCP ve UDP üzerinden bağlanılır. Bunlar genel IP adresinizi görür. Paylaşım açıkken veri de yüklersiniz.</string>
+    <string name="tvbus_version">TVBus için v%1$s veya daha yeni bir motor gerekir.</string>
+    <string name="tvbus_local_off">Yerel motor ayarlarında TVBus özelliğini etkinleştirip motoru yeniden başlatın.</string>
+    <string name="tvbus_unavailable">Bu motorda TVBus kapalı veya desteklenmiyor.</string>
+    <string name="tvbus_unknown">TVBus desteği kontrol edilemedi. Tekrar deneyin.</string>
     <string name="recent_menu_copy_link">Bağlantıyı kopyala</string>
     <string name="recent_menu_copy">Kimliği kopyala</string>
     <string name="recent_menu_remove">Son oynatılanlardan kaldır</string>

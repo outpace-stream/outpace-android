@@ -13,7 +13,7 @@ object RecentList {
     fun encode(entries: List<RecentEntry>): String {
         val a = JSONArray()
         for (e in entries.take(MAX)) {
-            val o = JSONObject().put("id", e.ref.selector)
+            val o = JSONObject().put("id", e.ref.key)
             e.name?.let { o.put("name", it.take(SearchJson.MAX_NAME)) }
             a.put(o)
         }

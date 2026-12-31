@@ -57,11 +57,15 @@ internal fun Context.dp(value: Int): Int = (value * resources.displayMetrics.den
 /** Opens the play hand-off for a stream the app already knows the kind of. */
 internal fun Context.playIntent(ref: StreamRef, name: String?): Intent =
     Intent().setClassName(this, PlayActivity.IN_APP_ALIAS)
-        .putExtra(PlayActivity.EXTRA_REF, ref.selector)
+        .putExtra(PlayActivity.EXTRA_REF, ref.key)
         .apply { if (!name.isNullOrBlank()) putExtra(PlayActivity.EXTRA_NAME, name) }
 
 internal fun Context.kindLabel(ref: StreamRef): String =
-    getString(if (ref.kind == StreamRef.Kind.Infohash) R.string.kind_ih else R.string.kind_cid)
+    when (ref.kind) {
+        StreamRef.Kind.ContentId -> getString(R.string.kind_cid)
+        StreamRef.Kind.Infohash -> getString(R.string.kind_ih)
+        StreamRef.Kind.TvBus -> "TVBus"
+    }
 
 internal fun Context.joinMeta(parts: List<String?>): String =
     parts.filterNot { it.isNullOrBlank() }.joinToString(getString(R.string.meta_separator))

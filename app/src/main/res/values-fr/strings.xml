@@ -40,9 +40,9 @@
     <string name="play_copied">URL copiée</string>
     <string name="play_preparing">Démarrage du moteur</string>
     <string name="play_ready">Prêt. Choisissez un lecteur.</string>
-    <string name="play_infohash">C\'est un infohash. Les liens et le texte collé nécessitent un ID de contenu ; utilisez Rechercher pour lire des flux par infohash.</string>
+    <string name="play_infohash">Utilisez Rechercher pour lire des flux par infohash.</string>
     <string name="state_error">Erreur du moteur</string>
-    <string name="play_no_id">Aucun ID de contenu trouvé.</string>
+    <string name="play_no_id">Aucun lien ni ID de contenu valide trouvé.</string>
     <string name="play_engine_failed">Le moteur n\'est pas en marche : %1$s</string>
     <string name="play_lan_hint">Pour les autres appareils, activez l\'accès réseau local dans Moteurs.</string>
     <string name="settings_cast">Diffuser sur les TV (DLNA)</string>
@@ -217,9 +217,9 @@
     <string name="action_find_streams">Trouver des flux</string>
     <string name="action_clear_recent">Effacer</string>
     <string name="play_section">Lire un ID</string>
-    <string name="play_hint">ID de contenu ou lien acestream://</string>
-    <string name="play_input_help">Collez un ID de contenu de 40 caractères ou un lien acestream://. Les résultats de recherche sont lus par infohash.</string>
-    <string name="play_input_invalid">Ce n\'est ni un ID de contenu ni un lien acestream://.</string>
+    <string name="play_hint">ID de contenu ou lien acestream:// ou tvbus://</string>
+    <string name="play_input_help">Collez un ID de contenu de 40 caractères ou un lien acestream:// ou tvbus://. Les résultats de recherche sont lus par infohash.</string>
+    <string name="play_input_invalid">Ce n\'est ni un ID de contenu ni un lien acestream:// ni tvbus://.</string>
     <string name="paste_empty">Le presse-papiers ne contient pas de texte.</string>
     <string name="streams_title">En cours de lecture</string>
     <string name="recent_title">Lus récemment</string>
@@ -239,6 +239,13 @@
     </plurals>
     <string name="stream_buffer">%.1f s en tampon</string>
     <string name="recent_menu_play">Lire</string>
+    <string name="recent_menu_share_link">Partager le lien</string>
+    <string name="settings_tvbus">Activer TVBus</string>
+    <string name="settings_tvbus_summary">Expérimental. La lecture contacte le serveur intermédiaire de la chaîne, généralement en HTTP non chiffré, et les pairs en TCP et UDP. Ils voient votre IP publique. Si le partage est activé, vous envoyez aussi des données.</string>
+    <string name="tvbus_version">TVBus nécessite le moteur v%1$s ou ultérieur.</string>
+    <string name="tvbus_local_off">Activez TVBus dans les paramètres du moteur local et redémarrez le moteur.</string>
+    <string name="tvbus_unavailable">TVBus est désactivé ou non pris en charge par ce moteur.</string>
+    <string name="tvbus_unknown">Impossible de vérifier la prise en charge de TVBus. Réessayez.</string>
     <string name="recent_menu_copy_link">Copier le lien</string>
     <string name="recent_menu_copy">Copier l\'ID</string>
     <string name="recent_menu_remove">Retirer des récents</string>

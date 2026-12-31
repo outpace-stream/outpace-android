@@ -34,16 +34,16 @@
 
 ## What it does
 
-Outpace for Android turns a content id or an `acestream://` link into playback in VLC, MX
+Outpace for Android turns a content id, `acestream://` link or `tvbus://` link into playback in VLC, MX
 Player, Just Player, Kodi or any other video player. It has no player of its own and contains
 no engine: on first start you pick an Outpace engine release, the app downloads and verifies it,
 and runs it for you.
 
 ```mermaid
 flowchart LR
-    L["acestream:// link,<br>share menu, search,<br>recently played"] --> A["Outpace app"]
+    L["acestream:// or tvbus:// link,<br>share menu, search,<br>recently played"] --> A["Outpace app"]
     A -- "starts and watches" --> E["Outpace engine<br>(this device or a<br>remote engine)"]
-    E <-- "peer-to-peer" --> S(("Ace Stream<br>swarm"))
+    E <-- "peer-to-peer" --> S(("Ace Stream<br>or TVBus"))
     A -- "hands the stream URL to" --> P["Your video player"]
     E -- "MPEG-TS or HLS over HTTP" --> P
 ```
@@ -62,6 +62,9 @@ flowchart LR
   open `http://localhost:6878/ace/getstream?id=…` hand their streams to it. On Android 12 and
   newer, the same link with `127.0.0.1` may open in a browser or player instead of offering
   Outpace; see the [user guide](docs/Android-App.md#playing-a-stream).
+- **Experimental TVBus playback.** Open, share or paste a `tvbus://` link for a public channel.
+  TVBus is off by default and requires a [compatible engine](docs/Android-App.md#tvbus).
+  Engine v1.7.0 and earlier releases lack it.
 - **Shows how a start is going.** "Looking up the stream", "Finding peers (3)", "Buffering",
   then a clear reason if it fails, such as no peers or protected content.
 - **Search by name.** Optional [stream search](https://github.com/outpace-stream/outpace-engine/wiki/Stream-Search)

@@ -83,6 +83,7 @@ class EngineSections(private val host: MainActivity, private val root: View) {
 
     /** Shown only when the local version reads `OUTPACE_ACESTREAM_IDENTITY`. */
     private lateinit var identityRow: View
+    private lateinit var tvBusRow: View
     private lateinit var castRow: View
 
     /** Remote id to whether its last probe answered; absent until probed. */
@@ -166,6 +167,9 @@ class EngineSections(private val host: MainActivity, private val root: View) {
         }
         rows.portRow(peers, R.string.settings_peer_port, R.string.settings_peer_port_summary, { it.peerPort }) { s, v -> s.copy(peerPort = v) }
         rows.engineToggle(peers, R.string.settings_ace_compat, R.string.settings_ace_compat_summary, { it.aceCompat }) { s, v -> s.copy(aceCompat = v) }
+        tvBusRow = rows.engineToggle(peers, R.string.settings_tvbus, R.string.settings_tvbus_summary, { it.tvBus }) { s, v ->
+            s.copy(tvBus = v)
+        }
         identityRow = rows.engineToggle(peers, R.string.settings_acestream_identity, R.string.settings_acestream_identity_summary, { it.acestreamIdentity }) { s, v ->
             s.copy(acestreamIdentity = v)
         }
@@ -366,6 +370,7 @@ class EngineSections(private val host: MainActivity, private val root: View) {
         startStop.isEnabled = enabled && shown != null && s != EngineState.Stopping
         reinstall.isEnabled = enabled && version != null && s != EngineState.Starting && s != EngineState.Stopping
         // The setting applies on the next start, which runs the selected version.
+        tvBusRow.visibility = if (version != null && EngineSettings.tvBusSupported(version)) View.VISIBLE else View.GONE
         identityRow.visibility = if (version != null && EngineSettings.supportsAcestreamIdentity(version)) View.VISIBLE else View.GONE
         val latest = prefs.latestVersion
         if (enabled && shown != null && latest != null && Releases.compareVersions(latest, shown) > 0) {

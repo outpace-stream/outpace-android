@@ -19,20 +19,25 @@ import io.github.outpacestream.android.Prefs
 import io.github.outpacestream.android.R
 import io.github.outpacestream.android.core.ContentId
 import io.github.outpacestream.android.core.Endpoint
+import io.github.outpacestream.android.core.EngineChoice
+import io.github.outpacestream.android.core.EngineSettings
 import io.github.outpacestream.android.core.GetStreamLink
 import io.github.outpacestream.android.core.RecentEntry
 import io.github.outpacestream.android.core.RecommendedPlayer
 import io.github.outpacestream.android.core.StreamRef
 import io.github.outpacestream.android.core.StreamUrls
+import io.github.outpacestream.android.core.TvBus
 import io.github.outpacestream.android.engine.EngineController
 import io.github.outpacestream.android.engine.EngineSelection
 import io.github.outpacestream.android.engine.EngineService
 import io.github.outpacestream.android.engine.EngineState
+import io.github.outpacestream.android.net.Http
+import java.io.IOException
 
 /**
  * Turns a link, shared text, pasted id or an in-app stream (search result, recent, active) into a
  * hand-off to an external player. Links (including other apps' `http://127.0.0.1/ace/getstream`
- * links) and shared text are only read for content ids. The app's own screens open it through
+ * links) and shared text are read for content ids and TVBus links. The app's own screens open it through
  * the non-exported [IN_APP_ALIAS] and pass an explicit [EXTRA_REF], which may be an infohash from
  * search; those extras are ignored on any other entry.
  */
@@ -85,7 +90,7 @@ class PlayActivity : Activity() {
             return
         }
         when (val r = linkResult() ?: ContentId.extract(inputText())) {
-            is ContentId.Result.Id -> prepare(StreamRef.contentId(r.hex), null)
+            is ContentId.Result.Id -> prepare(r.ref, null)
             ContentId.Result.Infohash -> fail(getString(R.string.play_infohash))
             ContentId.Result.None -> fail(getString(R.string.play_no_id))
         }
@@ -127,10 +132,16 @@ class PlayActivity : Activity() {
         else -> intent.getStringExtra(EXTRA_TEXT).orEmpty()
     }
 
-    /** A getstream link from another app; null for every other entry, which [ContentId.extract] reads. */
+    /** Read a TVBus address verbatim. Treating its id as a host could lose case. */
     private fun linkResult(): ContentId.Result? {
-        if (intent.action != Intent.ACTION_VIEW || intent.scheme != "http") return null
-        return GetStreamLink.parse(intent.dataString.orEmpty()) ?: ContentId.Result.None
+        if (intent.action != Intent.ACTION_VIEW) return null
+        val link = intent.dataString.orEmpty()
+        return when {
+            intent.scheme.equals("tvbus", ignoreCase = true) ->
+                StreamRef.parse(link)?.let { ContentId.Result.Id(it) } ?: ContentId.Result.None
+            intent.scheme == "http" -> GetStreamLink.parse(link) ?: ContentId.Result.None
+            else -> null
+        }
     }
 
     private fun fail(message: String) {
@@ -142,20 +153,44 @@ class PlayActivity : Activity() {
         ref = target
         name = label ?: activeTitle()
         name?.let { nameView.text = it; nameView.visibility = View.VISIBLE }
-        refView.text = getString(R.string.play_ref, kindLabel(target), target.hex)
+        refView.text = getString(R.string.play_ref, kindLabel(target), target.id)
         Prefs(this).addRecent(RecentEntry(target, name))
-        if (EngineSelection.current(this) == null) {
+        val choice = EngineSelection.current(this)
+        if (choice == null) {
             fail(getString(R.string.no_engine_selected))
             return
+        }
+        val tvBus = target.kind == StreamRef.Kind.TvBus
+        if (tvBus && choice is EngineChoice.Local) {
+            if (!EngineSettings.tvBusSupported(choice.version)) {
+                return fail(getString(R.string.tvbus_version, EngineSettings.TVBUS_MIN_VERSION))
+            }
+            // Another version may still be stopping after a switch; its settings do not count.
+            val settings = if (EngineController.runningVersion == choice.version) settings() else Prefs(this).settings
+            if (!settings.tvBus) return fail(getString(R.string.tvbus_local_off))
         }
         status.text = getString(if (EngineController.isRemote(this)) R.string.play_connecting else R.string.play_preparing)
         if (EngineController.state != EngineState.Running) EngineController.start(this)
         background.execute {
             val ok = EngineController.awaitRunning(EngineService.START_TIMEOUT_MS + 5_000)
+            // A local engine that is already running may still have the settings it started with.
+            val available = if (ok && tvBus) {
+                EngineController.endpoint?.let { endpoint ->
+                    try {
+                        TvBus.available(Http.getWithin("${endpoint.base}/networks", 3_000))
+                    } catch (_: IOException) {
+                        null
+                    }
+                }
+            } else true
             onMain {
-                if (ok) ready() else {
+                if (!ok) {
                     val reason = EngineController.failureReason() ?: getString(R.string.state_stopped)
                     fail(getString(R.string.play_engine_failed, reason))
+                } else when (available) {
+                    true -> ready()
+                    false -> fail(getString(if (choice is EngineChoice.Local) R.string.tvbus_local_off else R.string.tvbus_unavailable))
+                    null -> fail(getString(R.string.tvbus_unknown))
                 }
             }
         }
@@ -180,7 +215,7 @@ class PlayActivity : Activity() {
 
     private fun port() = settings().port
 
-    private fun activeTitle(): String? = ref?.let { r -> EngineController.streams.firstOrNull { it.id == r.selector }?.title }
+    private fun activeTitle(): String? = ref?.let { r -> EngineController.streams.firstOrNull { it.ref == r }?.title }
 
     /** For a player on this device: loopback for the local engine, the remote engine's address otherwise. */
     private fun localUrl(hls: Boolean): String {
@@ -324,7 +359,7 @@ class PlayActivity : Activity() {
         /** The non-exported alias the app's own screens use; see the manifest. */
         const val IN_APP_ALIAS = "io.github.outpacestream.android.ui.InAppPlayActivity"
 
-        /** A prefixed selector (`cid:` or `ih:`), honoured only through [IN_APP_ALIAS]. */
+        /** A stream key, honoured only through [IN_APP_ALIAS]. */
         const val EXTRA_REF = "io.github.outpacestream.android.REF"
         const val EXTRA_NAME = "io.github.outpacestream.android.NAME"
     }

@@ -40,9 +40,9 @@
     <string name="play_copied">URL copied</string>
     <string name="play_preparing">Starting the engine</string>
     <string name="play_ready">Ready. Pick a player.</string>
-    <string name="play_infohash">That is an infohash. Links and pasted text need a content id; use Search to play streams by infohash.</string>
+    <string name="play_infohash">Use Search to play streams by infohash.</string>
     <string name="state_error">Engine error</string>
-    <string name="play_no_id">No content id found.</string>
+    <string name="play_no_id">No valid stream link or content id found.</string>
     <string name="play_engine_failed">The engine is not running: %1$s</string>
     <string name="play_lan_hint">Other devices need LAN access turned on in Engines.</string>
     <string name="cast_target_row" translatable="false">%1$s\n%2$s</string>
@@ -218,9 +218,9 @@
     <string name="action_find_streams">Find streams</string>
     <string name="action_clear_recent">Clear</string>
     <string name="play_section">Play an id</string>
-    <string name="play_hint">Content id or acestream:// link</string>
-    <string name="play_input_help">Paste a 40-character content id or an acestream:// link. Search results play by infohash.</string>
-    <string name="play_input_invalid">That is not a content id or acestream:// link.</string>
+    <string name="play_hint">Content id or acestream:// or tvbus:// link</string>
+    <string name="play_input_help">Paste a 40-character content id or an acestream:// or tvbus:// link. Search results play by infohash.</string>
+    <string name="play_input_invalid">That is not a content id or acestream:// or tvbus:// link.</string>
     <string name="paste_empty">The clipboard has no text.</string>
     <string name="streams_title">Now playing</string>
     <string name="recent_title">Recently played</string>
@@ -239,6 +239,13 @@
     <string name="stream_buffer">%.1f s buffered</string>
     <string name="meta_separator" translatable="false">" · "</string>
     <string name="recent_menu_play">Play</string>
+    <string name="recent_menu_share_link">Share link</string>
+    <string name="settings_tvbus">Enable TVBus</string>
+    <string name="settings_tvbus_summary">Experimental. Playing a channel contacts its broker, usually over plain HTTP, and peers over TCP and UDP. They see your public IP address. With seeding on, you also upload.</string>
+    <string name="tvbus_version">TVBus needs engine v%1$s or newer.</string>
+    <string name="tvbus_local_off">Enable TVBus in local engine settings and restart the engine.</string>
+    <string name="tvbus_unavailable">TVBus is off or unsupported on this engine.</string>
+    <string name="tvbus_unknown">Could not check TVBus support. Try again.</string>
     <string name="recent_menu_copy_link">Copy link</string>
     <string name="recent_menu_copy">Copy id</string>
     <string name="recent_menu_remove">Remove from recent</string>
