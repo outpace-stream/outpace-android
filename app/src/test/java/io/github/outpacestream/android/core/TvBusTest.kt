@@ -26,6 +26,10 @@ class TvBusTest {
         val getstream = "http://localhost/ace/getstream"
         assertEquals(ContentId.Result.Id(cid), ContentId.extract("Watch $getstream?id=$cid&note=$link now"))
         assertEquals(ContentId.Result.Infohash, ContentId.extract("$getstream?infohash=$cid&note=$link"))
+        // The rest of the text still counts.
+        val infohash = "$getstream?infohash=${"a".repeat(40)}&note=$link"
+        assertEquals(ContentId.Result.Id(cid), ContentId.extract("$infohash acestream://$cid"))
+        assertEquals(ContentId.Result.Id(ref), ContentId.extract("$infohash $link"))
     }
 
     @Test fun rejectsMalformedLinksWithoutFallingBackToAce() {
