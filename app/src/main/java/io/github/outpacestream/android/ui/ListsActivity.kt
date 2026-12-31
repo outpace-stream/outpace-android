@@ -20,7 +20,6 @@ import io.github.outpacestream.android.engine.EngineService
 import io.github.outpacestream.android.engine.EngineState
 import io.github.outpacestream.android.net.Http
 import io.github.outpacestream.android.net.HttpStatusException
-import org.json.JSONObject
 
 /** A single engine per screen. All reads are user initiated, including after writes. */
 class ListsActivity : Activity() {
@@ -39,7 +38,8 @@ class ListsActivity : Activity() {
         if (selection == null) { rows.addRow(getString(R.string.no_engine_selected)) { finish() }; return }
         address = EngineSelection.remote(this)?.endpoint
         fileName = savedInstanceState?.getString("fileName")
-        load()
+        // A recreated picker owner must leave the executor free for its result.
+        if (fileName == null) load()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -49,30 +49,35 @@ class ListsActivity : Activity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != 1 || resultCode != RESULT_OK) return
-        val uri = data?.data?.takeIf { it.scheme == "content" } ?: return
-        val name = fileName ?: return
+        if (requestCode != 1) return
+        val name = fileName
         fileName = null
-        searchExecutor.execute {
-            try {
-                val text = checkNotNull(contentResolver.openInputStream(uri)).use { ChannelLists.readFile(it) }
-                onMain { save(null, name, text, file = true) }
-            } catch (_: Exception) {
-                onMain { toast(getString(R.string.lists_error)) }
-            }
+        val uri = data?.data?.takeIf { it.scheme == "content" }
+        if (resultCode != RESULT_OK || uri == null || name == null) {
+            if (resultCode == RESULT_OK) toast(getString(R.string.lists_error))
+            load()
+            return
         }
+        // Reserve the screen now. Reading and posting are one executor job, with no
+        // main-thread callback between them. A replacement activity queues its GET behind it.
+        load(method = "POST", path = "/lists", document = uri to name)
     }
 
     private fun unchanged() = selection == EngineSelection.current(this) && address == EngineSelection.remote(this)?.endpoint
 
     private fun load(list: Subscription? = null, query: String = "", group: String = "",
-                     method: String = "GET", path: String = "", body: String? = null) {
+                     method: String = "GET", path: String = "", body: String? = null, document: Pair<Uri, String>? = null) {
         if (busy) return
         busy = true
         rows.removeAllViews()
         rows.addView(ProgressBar(this))
         searchExecutor.execute {
             try {
+                val payload = if (document == null) body else {
+                    val (uri, name) = document
+                    val text = checkNotNull(applicationContext.contentResolver.openInputStream(uri)).use { ChannelLists.readFile(it) }
+                    ChannelLists.payload(name, text, file = true)
+                }
                 check(unchanged())
                 if (EngineController.state != EngineState.Running) {
                     EngineController.start(this)
@@ -82,7 +87,7 @@ class ListsActivity : Activity() {
                 check(unchanged() && (address == null || address == endpoint))
                 val root = endpoint.base
                 if (method != "GET") {
-                    val response = Http.requestWithin(method, root + path, 25000, body, followRedirects = false)
+                    val response = Http.requestWithin(method, root + path, 25000, payload, followRedirects = false)
                     if (response.code !in 200..299) throw HttpStatusException(response.code, path)
                 }
                 fun get(route: String): String {
@@ -144,6 +149,7 @@ class ListsActivity : Activity() {
                     page(0)
                 }
             } catch (e: Exception) {
+                if (document != null) mainHandler.post { applicationContext.toast(getString(R.string.lists_error)) }
                 onMain {
                     busy = false
                     rows.removeAllViews()
@@ -179,6 +185,7 @@ class ListsActivity : Activity() {
                     addCategory(Intent.CATEGORY_OPENABLE)
                 }, 1)
             } catch (_: ActivityNotFoundException) {
+                fileName = null
                 toast(getString(R.string.version_import_no_picker))
             }
         }
@@ -188,15 +195,13 @@ class ListsActivity : Activity() {
             }.show()
     }
 
-    private fun save(list: Subscription?, name: String, text: String, file: Boolean = false) {
-        val data = JSONObject().put("name", name)
-        if (list == null) {
-            val url = !file && !text.contains('\n') && (text.startsWith("https://") || text.startsWith("http://")) &&
-                !text.contains("/ace/getstream?") && !text.contains("/ace/manifest.m3u8?")
-            data.put(if (url) "url" else "content", text)
+    private fun save(list: Subscription?, name: String, text: String) {
+        val body = try {
+            ChannelLists.payload(name, if (list == null) text else null)
+        } catch (_: IllegalArgumentException) {
+            toast(getString(R.string.lists_error))
+            return
         }
-        val body = data.toString()
-        if (name.isBlank() || body.toByteArray().size > 2 * 1024 * 1024) toast(getString(R.string.lists_error))
-        else load(method = if (list == null) "POST" else "PATCH", path = list?.let { "/lists/${it.id}" } ?: "/lists", body = body)
+        load(method = if (list == null) "POST" else "PATCH", path = list?.let { "/lists/${it.id}" } ?: "/lists", body = body)
     }
 }
