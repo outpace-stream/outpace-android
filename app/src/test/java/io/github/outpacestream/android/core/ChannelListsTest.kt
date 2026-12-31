@@ -8,6 +8,7 @@ class ChannelListsTest {
         val url = "https://example.org/a"
         fun body(text: String?, file: Boolean = false) = org.json.JSONObject(ChannelLists.payload("A", text, file))
         assertEquals(url, body(url).getString("url"))
+        assertEquals("HTTPS://example.org/a", body("HTTPS://example.org/a").getString("url"))
         assertEquals(url, body(url, file = true).getString("content"))
         for (text in listOf("$url\n$url", "$url/ace/getstream?id=x", "$url/ace/manifest.m3u8?id=x")) {
             assertEquals(text, body(text).getString("content"))

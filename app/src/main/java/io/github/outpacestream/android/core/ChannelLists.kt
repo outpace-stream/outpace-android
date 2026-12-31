@@ -15,7 +15,7 @@ object ChannelLists {
         val data = JSONObject().put("name", name)
         if (source != null) {
             val url = !file && !source.contains('\n') && !source.contains('\r') &&
-                (source.startsWith("https://") || source.startsWith("http://")) &&
+                (source.startsWith("https://", ignoreCase = true) || source.startsWith("http://", ignoreCase = true)) &&
                 !source.contains("/ace/getstream?") && !source.contains("/ace/manifest.m3u8?")
             data.put(if (url) "url" else "content", source)
         }

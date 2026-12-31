@@ -72,6 +72,7 @@ class ListsActivity : Activity() {
         rows.removeAllViews()
         rows.addView(ProgressBar(this))
         searchExecutor.execute {
+            var written = false
             try {
                 val payload = if (document == null) body else {
                     val (uri, name) = document
@@ -89,6 +90,7 @@ class ListsActivity : Activity() {
                 if (method != "GET") {
                     val response = Http.requestWithin(method, root + path, 25000, payload, followRedirects = false)
                     if (response.code !in 200..299) throw HttpStatusException(response.code, path)
+                    written = true
                 }
                 fun get(route: String): String {
                     val response = Http.requestWithin("GET", root + route, 10000, maxBytes = 8 * 1024 * 1024, followRedirects = false)
@@ -99,7 +101,13 @@ class ListsActivity : Activity() {
                 val filters = Uri.Builder().appendQueryParameter("q", query)
                 if (group.isNotEmpty()) filters.appendQueryParameter("group", group)
                 val lists = if (list == null) ChannelLists.subscriptions(get("/lists")) else emptyList()
-                val channels = ChannelLists.channels(get("$prefix/channels$filters"))
+                // A failed channel read must not hide the controls that rename or remove a list.
+                val channels = try {
+                    ChannelLists.channels(get("$prefix/channels$filters"))
+                } catch (e: Exception) {
+                    if (e is HttpStatusException && e.code == 404) throw e
+                    null
+                }
                 onMain {
                     busy = false
                     if (!unchanged()) return@onMain finish()
@@ -130,6 +138,10 @@ class ListsActivity : Activity() {
                     val name = field(rows, R.string.search_hint, query)
                     val category = field(rows, R.string.lists_group, group)
                     rows.addRow(getString(R.string.action_search)) { load(list, name.text.toString(), category.text.toString()) }
+                    if (channels == null) {
+                        rows.addRow(getString(R.string.lists_error), null)
+                        return@onMain
+                    }
                     if (channels.isEmpty() && (query.isNotBlank() || group.isNotBlank())) rows.addRow(getString(R.string.search_empty, query.ifBlank { group }), null)
                     val start = rows.childCount
                     fun page(offset: Int) {
@@ -149,7 +161,7 @@ class ListsActivity : Activity() {
                     page(0)
                 }
             } catch (e: Exception) {
-                if (document != null) mainHandler.post { applicationContext.toast(getString(R.string.lists_error)) }
+                if (document != null && !written) mainHandler.post { applicationContext.toast(getString(R.string.lists_error)) }
                 onMain {
                     busy = false
                     rows.removeAllViews()
