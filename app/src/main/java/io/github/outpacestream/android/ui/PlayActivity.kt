@@ -172,7 +172,8 @@ class PlayActivity : Activity() {
         if (EngineController.state != EngineState.Running) EngineController.start(this)
         background.execute {
             val ok = EngineController.awaitRunning(EngineService.START_TIMEOUT_MS + 5_000)
-            val available = if (ok && tvBus && choice is EngineChoice.Remote) {
+            // A local engine that is already running may still have the settings it started with.
+            val available = if (ok && tvBus) {
                 EngineController.endpoint?.let { endpoint ->
                     try {
                         TvBus.available(Http.getWithin("${endpoint.base}/networks", 3_000))
@@ -187,7 +188,7 @@ class PlayActivity : Activity() {
                     fail(getString(R.string.play_engine_failed, reason))
                 } else when (available) {
                     true -> ready()
-                    false -> fail(getString(R.string.tvbus_unavailable))
+                    false -> fail(getString(if (choice is EngineChoice.Local) R.string.tvbus_local_off else R.string.tvbus_unavailable))
                     null -> fail(getString(R.string.tvbus_unknown))
                 }
             }

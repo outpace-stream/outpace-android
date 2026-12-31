@@ -275,8 +275,10 @@ default. Only public, unencrypted channels work. Engine releases through v1.7.0 
 
 - **Local engine.** On supported versions, go to **Settings > Local engine > Peers**, turn on
   **Enable TVBus** and restart the engine. The app currently shows the switch from v1.8.0.
-- **Remote engine.** Enable TVBus on that engine and restart it. When you open a TVBus link,
-  Outpace checks `/networks` once. If it cannot check, try again when the engine is reachable.
+- **Remote engine.** Enable TVBus on that engine and restart it.
+
+When you open a TVBus link, Outpace checks once that the engine has TVBus on. If it cannot check,
+try again when the engine is reachable.
 
 Open, paste or share a complete `tvbus://<id>` link. Keep the case of the id. Use **Recently
 played** or **Now playing** to reopen a channel. **Play on TV** works through the engine’s DLNA

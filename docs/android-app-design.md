@@ -277,7 +277,7 @@ Flow:
    512 characters including `tvbus://`). Local TVBus playback requires `TVBUS_MIN_VERSION`
    (provisionally 1.8.0) and the setting in effect at engine start.
 2. If the engine is not running, start it and wait for `/healthz` (bounded by the start timeout).
-3. For remote TVBus playback, check `GET /networks` once with a three-second deadline. A failed
+3. For TVBus playback, check `GET /networks` once with a three-second deadline. A failed
    check leaves availability unknown. Use the selected engine’s `/streams/tvbus/<id>` route
    for TVBus or `/streams/ace/cid:<id>` for Ace Stream (`ih:<infohash>` for a search result).
 4. Fire `ACTION_VIEW` with that URI and MIME type `video/mp2t`, through the system chooser so the
