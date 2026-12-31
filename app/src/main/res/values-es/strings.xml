@@ -241,7 +241,7 @@
     <string name="recent_menu_play">Reproducir</string>
     <string name="recent_menu_share_link">Compartir enlace</string>
     <string name="settings_tvbus">Activar TVBus</string>
-    <string name="settings_tvbus_summary">Experimental. Al reproducir un canal, el motor contacta con su intermediario, normalmente por HTTP sin cifrar, y con los pares por TCP y UDP. Ven tu IP pública. Si activas la siembra, también subes datos.</string>
+    <string name="settings_tvbus_summary">Experimental. Al reproducir un canal, el motor contacta con su intermediario, normalmente por HTTP sin cifrar, y con los pares por TCP y UDP. Ven tu IP pública. Con Compartir activado, también subes datos.</string>
     <string name="tvbus_version">TVBus requiere el motor v%1$s o posterior.</string>
     <string name="tvbus_local_off">Activa TVBus en los ajustes del motor local y reinicia el motor.</string>
     <string name="tvbus_unavailable">TVBus está desactivado o no es compatible con este motor.</string>

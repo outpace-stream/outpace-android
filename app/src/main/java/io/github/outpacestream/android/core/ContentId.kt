@@ -28,7 +28,7 @@ object ContentId {
         // Keep the raw authority intact. Never reinterpret a malformed TVBus link as bare hex.
         tvBusScheme.find(text)?.let { scheme ->
             val end = whitespace.find(text, scheme.range.last + 1)?.range?.first ?: text.length
-            val link = text.substring(scheme.range.first, end).trimEnd('.', ',', ';', '!', ')', ']', '>', '"')
+            val link = text.substring(scheme.range.first, end).trimEnd('.', ',', ';', '!', ')', ']', '>', '"', '\'')
             return StreamRef.parse(link)?.let { Result.Id(it) } ?: Result.None
         }
         // A getstream link reads as it does when opened; any id in the text still wins over an infohash.

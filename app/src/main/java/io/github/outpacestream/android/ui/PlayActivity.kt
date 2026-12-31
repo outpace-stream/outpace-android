@@ -162,11 +162,12 @@ class PlayActivity : Activity() {
         }
         val tvBus = target.kind == StreamRef.Kind.TvBus
         if (tvBus && choice is EngineChoice.Local) {
-            val version = EngineController.runningVersion ?: choice.version
-            if (!EngineSettings.tvBusSupported(version)) {
+            if (!EngineSettings.tvBusSupported(choice.version)) {
                 return fail(getString(R.string.tvbus_version, EngineSettings.TVBUS_MIN_VERSION))
             }
-            if (!settings().tvBus) return fail(getString(R.string.tvbus_local_off))
+            // Another version may still be stopping after a switch; its settings do not count.
+            val settings = if (EngineController.runningVersion == choice.version) settings() else Prefs(this).settings
+            if (!settings.tvBus) return fail(getString(R.string.tvbus_local_off))
         }
         status.text = getString(if (EngineController.isRemote(this)) R.string.play_connecting else R.string.play_preparing)
         if (EngineController.state != EngineState.Running) EngineController.start(this)

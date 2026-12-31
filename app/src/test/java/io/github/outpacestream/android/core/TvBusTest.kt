@@ -14,7 +14,7 @@ class TvBusTest {
     private val cid = "0123456789abcdef0123456789abcdef01234567"
 
     @Test fun preservesCaseFromIntentTextSharedTextAndInternalKeys() {
-        for (text in listOf(link, "TvBuS://$id", "Watch ($link). Enjoy!")) {
+        for (text in listOf(link, "TvBuS://$id", "Watch ($link). Enjoy!", "Watch '$link'.")) {
             assertEquals(ContentId.Result.Id(ref), ContentId.extract(text))
         }
         assertEquals(link, ref.link)
