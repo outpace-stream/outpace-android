@@ -28,6 +28,9 @@ object ContentId {
         // Keep the raw authority intact. Never reinterpret a malformed TVBus link as bare hex.
         tvBusScheme.find(text)?.let { scheme ->
             val end = whitespace.find(text, scheme.range.last + 1)?.range?.first ?: text.length
+            // Inside a getstream link it is only a parameter value.
+            val start = text.substring(0, scheme.range.first).indexOfLast { it.isWhitespace() } + 1
+            GetStreamLink.parse(text.substring(start, end))?.let { return it }
             val link = text.substring(scheme.range.first, end).trimEnd('.', ',', ';', '!', ')', ']', '>', '"', '\'')
             return StreamRef.parse(link)?.let { Result.Id(it) } ?: Result.None
         }

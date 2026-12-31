@@ -22,6 +22,12 @@ class TvBusTest {
         assertEquals(id, ref.selector)
     }
 
+    @Test fun aTvBusLinkInsideAGetstreamLinkIsNotTheStream() {
+        val getstream = "http://localhost/ace/getstream"
+        assertEquals(ContentId.Result.Id(cid), ContentId.extract("Watch $getstream?id=$cid&note=$link now"))
+        assertEquals(ContentId.Result.Infohash, ContentId.extract("$getstream?infohash=$cid&note=$link"))
+    }
+
     @Test fun rejectsMalformedLinksWithoutFallingBackToAce() {
         for (suffix in listOf("", "0", "O", "I", "l", "$id/", "${id}_", "${id}?id=$cid", cid, "a".repeat(505))) {
             assertEquals(ContentId.Result.None, ContentId.extract("tvbus://$suffix"))
