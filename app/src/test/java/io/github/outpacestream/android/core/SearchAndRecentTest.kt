@@ -112,6 +112,14 @@ class SearchAndRecentTest {
         assertEquals(listOf("acestream"), SearchSources.LEGACY.selected(emptySet()))
     }
 
+    @Test fun savedChoiceOutlivesASourceThatIsOffOrGone() {
+        val sources = SearchJson.parseSources(
+            """{"sources":[{"id":"a","enabled":true},{"id":"b","enabled":true},{"id":"off","enabled":false}]}""",
+        )
+        assertEquals(setOf("off", "gone", "a"), sources.skipping(listOf("b"), setOf("off", "gone")))
+        assertEquals(setOf("off"), sources.skipping(listOf("a", "b"), setOf("a", "off")))
+    }
+
     @Test fun refusedSearchSaysWhy() {
         assertEquals(SearchFailure.Unavailable, SearchJson.failure("""{"error":{"code":"search_disabled"}}"""))
         assertEquals(SearchFailure.Invalid, SearchJson.failure("""{"error":{"code":"search_invalid_query"}}"""))

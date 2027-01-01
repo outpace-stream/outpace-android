@@ -159,11 +159,12 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
     }
 
     private fun toggle(key: String, id: String) {
-        val selected = sources.selected(prefs.skippedSources(key))
+        val skipped = prefs.skippedSources(key)
+        val selected = sources.selected(skipped)
         val next = if (id in selected) selected - id else selected + id
         // The box stays focusable on a TV, so the last one is refused here instead of disabled.
         if (next.isEmpty()) host.toast(host.getString(R.string.search_source_last))
-        else prefs.setSkippedSources(key, sources.list.filter { it.enabled && it.id !in next }.map { it.id }.toSet())
+        else prefs.setSkippedSources(key, sources.skipping(next, skipped))
         renderSources()
     }
 
@@ -405,7 +406,8 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
         for (g in result.groups) results.addView(groupView(g))
         groupsShown += result.groups.size
         // A failed source keeps its place in the cursor, so the button also tries it again.
-        more.visibility = if (result.next != null && groupsShown > 0) View.VISIBLE else View.GONE
+        // A page with nothing playable can still have pages after it.
+        more.visibility = if (result.next != null) View.VISIBLE else View.GONE
         val lines = result.failed.map {
             host.getString(R.string.search_source_failed, it.name, failureText(it.failure, null))
         }.toMutableList()

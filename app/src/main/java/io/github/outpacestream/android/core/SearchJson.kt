@@ -26,6 +26,12 @@ data class SearchSources(val list: List<SearchSource>, val legacy: Boolean) {
         return enabled.filterNot { it in skipped }.ifEmpty { enabled }
     }
 
+    /** What to save as skipped once [chosen] is picked; sources that are off or gone keep their choice. */
+    fun skipping(chosen: List<String>, skipped: Set<String>): Set<String> {
+        val enabled = list.filter { it.enabled }.map { it.id }.toSet()
+        return skipped - enabled + (enabled - chosen.toSet())
+    }
+
     companion object {
         const val ACESTREAM = "acestream"
         private const val ACESTREAM_NAME = "AceStream"
