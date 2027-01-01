@@ -265,7 +265,10 @@
         <item quantity="one">%d result</item>
         <item quantity="other">%d results</item>
     </plurals>
-    <string name="search_count_more">%1$s, showing %2$d</string>
+    <string name="search_sources">Sources</string>
+    <string name="search_source_off">%1$s (off)</string>
+    <string name="search_source_last">At least one source stays selected.</string>
+    <string name="search_source_failed">%1$s: %2$s</string>
     <string name="search_empty">No results for “%1$s”.</string>
     <string name="search_disabled_badge">marked disabled</string>
     <string name="search_availability">%1$d%% available</string>

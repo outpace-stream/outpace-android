@@ -15,6 +15,7 @@ import io.github.outpacestream.android.core.StartupBuffer
 import io.github.outpacestream.android.core.UploadLimit
 import io.github.outpacestream.android.core.WhatsNew
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 
 /** Everything the app remembers. Small values only; engine files live in [EngineFiles]. */
@@ -189,6 +190,27 @@ class Prefs(context: Context) {
             emptyList()
         }
         set(v) = sp.edit().putString("recent_queries", JSONArray(v.take(RecentList.MAX_QUERIES)).toString()).apply()
+
+    /**
+     * Search sources turned off for the engine [engine]. Kept instead of the chosen ones, so a
+     * source the engine gains later is searched until the user says otherwise.
+     */
+    fun skippedSources(engine: String): Set<String> = try {
+        val a = JSONObject(sp.getString("search_skipped", "{}") ?: "{}").optJSONArray(engine) ?: JSONArray()
+        (0 until a.length()).map { a.optString(it) }.toSet()
+    } catch (_: JSONException) {
+        emptySet()
+    }
+
+    fun setSkippedSources(engine: String, ids: Set<String>) {
+        val all = try {
+            JSONObject(sp.getString("search_skipped", "{}") ?: "{}")
+        } catch (_: JSONException) {
+            JSONObject()
+        }
+        if (ids.isEmpty()) all.remove(engine) else all.put(engine, JSONArray(ids.toList()))
+        sp.edit().putString("search_skipped", all.toString()).apply()
+    }
 
     companion object {
         private const val ACE_COMPAT_KEY = "ace_compat_v2"

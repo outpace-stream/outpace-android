@@ -274,7 +274,10 @@
         <item quantity="many">%d результатов</item>
         <item quantity="other">%d результата</item>
     </plurals>
-    <string name="search_count_more">%1$s, показано %2$d</string>
+    <string name="search_sources">Источники</string>
+    <string name="search_source_off">%1$s (выкл.)</string>
+    <string name="search_source_last">Должен быть выбран хотя бы один источник.</string>
+    <string name="search_source_failed">%1$s: %2$s</string>
     <string name="search_empty">По запросу «%1$s» ничего не найдено.</string>
     <string name="search_disabled_badge">помечена как отключённая</string>
     <string name="search_availability">Доступно на %1$d %%</string>

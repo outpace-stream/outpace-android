@@ -357,9 +357,14 @@ running engine restarts to pick it up. With a remote engine selected, search use
 own setting.
 
 Type a name and press **Search** (or the keyboard's search key). The app starts the engine if
-needed. Results are grouped by channel and show categories, languages and availability where the
-index has them. Each stream has a **Play** button; long press it to copy the infohash. **Load more
-results** fetches the next 10 channels. Your last 8 searches appear as buttons so you can repeat
+needed. Under **Sources**, tick the places to search. AceStream is the only one engines have today.
+All of them are on at first, the app remembers your choice for each engine, and at least one stays
+on. Choosing sources needs engine v1.9.0 or newer; older engines always search AceStream.
+
+Results are grouped by channel, name the source that found them, and show categories, languages and availability where the
+index has them. Each stream has a **Play** button; long press it to copy the stream id. **Load more
+results** fetches the next 10 channels from each source. If a source fails, the app says why and
+still lists what the others found. Your last 8 searches appear as buttons so you can repeat
 one without typing.
 
 Results are discovery data, not a promise that a stream plays. A result plays only if the engine

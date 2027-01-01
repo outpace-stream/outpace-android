@@ -24,6 +24,12 @@ class StreamUrlsTest {
     @Test fun searchEncodesQuery() =
         assertEquals("http://127.0.0.1:6878/search?query=a%20b%26c&page=2&page_size=15", StreamUrls.search(local, "a b&c", 2, 15))
 
+    @Test fun mergedSearch() =
+        assertEquals(
+            "http://127.0.0.1:6878/search/streams?query=a%20b&sources=x%2Cy&limit=10&cursor=c_1",
+            StreamUrls.searchStreams(local, "a b", listOf("x", "y"), 10, "c_1"),
+        )
+
     @Test fun healthUrl() = assertEquals("http://127.0.0.1:6878/healthz", StreamUrls.health(local))
 
     @Test fun streamsUrl() = assertEquals("http://192.168.1.5:7000/streams", StreamUrls.streams(Endpoint("192.168.1.5", 7000)))

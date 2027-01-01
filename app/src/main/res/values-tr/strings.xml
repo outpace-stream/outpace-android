@@ -258,7 +258,10 @@
         <item quantity="one">%d sonuç</item>
         <item quantity="other">%d sonuç</item>
     </plurals>
-    <string name="search_count_more">%1$s, %2$d tanesi gösteriliyor</string>
+    <string name="search_sources">Kaynaklar</string>
+    <string name="search_source_off">%1$s (kapalı)</string>
+    <string name="search_source_last">En az bir kaynak seçili kalır.</string>
+    <string name="search_source_failed">%1$s: %2$s</string>
     <string name="search_empty">“%1$s” için sonuç yok.</string>
     <string name="search_disabled_badge">devre dışı olarak işaretli</string>
     <string name="search_availability">%%%1$d erişilebilir</string>
