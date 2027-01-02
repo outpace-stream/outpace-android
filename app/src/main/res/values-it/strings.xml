@@ -241,7 +241,7 @@
     <string name="recent_menu_play">Riproduci</string>
     <string name="recent_menu_share_link">Condividi link</string>
     <string name="settings_tvbus">Abilita TVBus</string>
-    <string name="settings_tvbus_summary">Sperimentale. La riproduzione contatta il server intermediario del canale, di solito via HTTP non cifrato, e i peer via TCP e UDP. Vedono il tuo IP pubblico. Con la condivisione attiva, invii anche dati.</string>
+    <string name="settings_tvbus_summary">La riproduzione contatta il server intermediario del canale, di solito via HTTP non cifrato, e i peer via TCP e UDP. Vedono il tuo IP pubblico. Con la condivisione attiva, invii anche dati.</string>
     <string name="tvbus_version">TVBus richiede il motore v%1$s o successivo.</string>
     <string name="tvbus_local_off">Abilita TVBus nelle impostazioni del motore locale e riavvia il motore.</string>
     <string name="tvbus_unavailable">TVBus è disattivato o non supportato da questo motore.</string>
@@ -305,13 +305,13 @@
     <string name="settings_section_playback">Riproduzione</string>
     <string name="settings_startup_buffer">Buffer iniziale</string>
     <string name="settings_startup_buffer_summary">%1$s. Quanto video raccoglie il motore prima che parta uno stream. Più buffer parte più lentamente ma scatta meno.</string>
-    <string name="settings_startup_buffer_smooth">Fluido (30 s, predefinito)</string>
+    <string name="settings_startup_buffer_smooth">Fluido (predefinito)</string>
     <string name="settings_startup_buffer_balanced">Bilanciato (15 s)</string>
     <string name="settings_startup_buffer_fast">Veloce (5 s)</string>
     <string name="settings_startup_buffer_off">Disattivato</string>
     <string name="settings_hls_start">Avvio HLS</string>
     <string name="settings_hls_start_summary">%1$s. Quanti segmenti sono pronti prima che un lettore HLS riceva la playlist. Riguarda solo Apri come HLS.</string>
-    <string name="settings_hls_start_default">Predefinito (6 segmenti da 5 s)</string>
+    <string name="settings_hls_start_default">Predefinito</string>
     <string name="settings_hls_start_fast">Veloce (2 segmenti da 4 s)</string>
     <string name="settings_catalog_fallback">Alternativa al catalogo</string>
     <string name="settings_catalog_fallback_summary">Se il catalogo non riesce a risolvere un ID contenuto, chiede i dettagli ai peer. Necessario per riprodurre una trasmissione Outpace avviata su un altro dispositivo.</string>

@@ -241,7 +241,7 @@
     <string name="recent_menu_play">Lire</string>
     <string name="recent_menu_share_link">Partager le lien</string>
     <string name="settings_tvbus">Activer TVBus</string>
-    <string name="settings_tvbus_summary">Expérimental. La lecture contacte le serveur intermédiaire de la chaîne, généralement en HTTP non chiffré, et les pairs en TCP et UDP. Ils voient votre IP publique. Si le partage est activé, vous envoyez aussi des données.</string>
+    <string name="settings_tvbus_summary">La lecture contacte le serveur intermédiaire de la chaîne, généralement en HTTP non chiffré, et les pairs en TCP et UDP. Ils voient votre IP publique. Si le partage est activé, vous envoyez aussi des données.</string>
     <string name="tvbus_version">TVBus nécessite le moteur v%1$s ou ultérieur.</string>
     <string name="tvbus_local_off">Activez TVBus dans les paramètres du moteur local et redémarrez le moteur.</string>
     <string name="tvbus_unavailable">TVBus est désactivé ou non pris en charge par ce moteur.</string>
@@ -305,13 +305,13 @@
     <string name="settings_section_playback">Lecture</string>
     <string name="settings_startup_buffer">Tampon de démarrage</string>
     <string name="settings_startup_buffer_summary">%1$s. Quantité de vidéo que le moteur rassemble avant le début d\'un flux. Plus de tampon démarre plus lentement mais saccade moins.</string>
-    <string name="settings_startup_buffer_smooth">Fluide (30 s, par défaut)</string>
+    <string name="settings_startup_buffer_smooth">Fluide (par défaut)</string>
     <string name="settings_startup_buffer_balanced">Équilibré (15 s)</string>
     <string name="settings_startup_buffer_fast">Rapide (5 s)</string>
     <string name="settings_startup_buffer_off">Désactivé</string>
     <string name="settings_hls_start">Démarrage HLS</string>
     <string name="settings_hls_start_summary">%1$s. Nombre de segments prêts avant qu\'un lecteur HLS reçoive la playlist. Concerne uniquement Ouvrir en HLS.</string>
-    <string name="settings_hls_start_default">Par défaut (6 segments de 5 s)</string>
+    <string name="settings_hls_start_default">Par défaut</string>
     <string name="settings_hls_start_fast">Rapide (2 segments de 4 s)</string>
     <string name="settings_catalog_fallback">Repli hors catalogue</string>
     <string name="settings_catalog_fallback_summary">Si le catalogue ne peut pas résoudre un ID de contenu, demande ses détails aux pairs. Nécessaire pour lire une diffusion Outpace lancée sur un autre appareil.</string>

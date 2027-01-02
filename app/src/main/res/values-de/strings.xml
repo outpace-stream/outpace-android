@@ -234,7 +234,7 @@
     <string name="recent_menu_play">Abspielen</string>
     <string name="recent_menu_share_link">Link teilen</string>
     <string name="settings_tvbus">TVBus aktivieren</string>
-    <string name="settings_tvbus_summary">Experimentell. Beim Abspielen kontaktiert die Engine den Vermittlungsserver des Kanals, meist über unverschlüsseltes HTTP, und Peers über TCP und UDP. Sie sehen deine öffentliche IP-Adresse. Bei aktivem Seeding lädst du auch Daten hoch.</string>
+    <string name="settings_tvbus_summary">Beim Abspielen kontaktiert die Engine den Vermittlungsserver des Kanals, meist über unverschlüsseltes HTTP, und Peers über TCP und UDP. Sie sehen deine öffentliche IP-Adresse. Bei aktivem Seeding lädst du auch Daten hoch.</string>
     <string name="tvbus_version">TVBus erfordert Engine v%1$s oder neuer.</string>
     <string name="tvbus_local_off">Aktiviere TVBus in den lokalen Engine-Einstellungen und starte die Engine neu.</string>
     <string name="tvbus_unavailable">TVBus ist deaktiviert oder wird von dieser Engine nicht unterstützt.</string>
@@ -297,13 +297,13 @@
     <string name="settings_section_playback">Wiedergabe</string>
     <string name="settings_startup_buffer">Startpuffer</string>
     <string name="settings_startup_buffer_summary">%1$s. Wie viel Video die Engine sammelt, bevor ein Stream startet. Mehr Puffer startet langsamer, ruckelt aber weniger.</string>
-    <string name="settings_startup_buffer_smooth">Flüssig (30 s, Standard)</string>
+    <string name="settings_startup_buffer_smooth">Flüssig (Standard)</string>
     <string name="settings_startup_buffer_balanced">Ausgewogen (15 s)</string>
     <string name="settings_startup_buffer_fast">Schnell (5 s)</string>
     <string name="settings_startup_buffer_off">Aus</string>
     <string name="settings_hls_start">HLS-Start</string>
     <string name="settings_hls_start_summary">%1$s. Wie viele Segmente bereit sind, bevor ein HLS-Player die Playlist bekommt. Betrifft nur Als HLS öffnen.</string>
-    <string name="settings_hls_start_default">Standard (6 Segmente à 5 s)</string>
+    <string name="settings_hls_start_default">Standard</string>
     <string name="settings_hls_start_fast">Schnell (2 Segmente à 4 s)</string>
     <string name="settings_catalog_fallback">Katalog-Fallback</string>
     <string name="settings_catalog_fallback_summary">Kann der Katalog eine Inhalts-ID nicht auflösen, werden Peers nach den Details gefragt. Nötig, um eine auf einem anderen Gerät gestartete Outpace-Übertragung abzuspielen.</string>
