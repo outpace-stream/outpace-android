@@ -248,7 +248,7 @@
     <string name="recent_menu_play">Смотреть</string>
     <string name="recent_menu_share_link">Поделиться ссылкой</string>
     <string name="settings_tvbus">Включить TVBus</string>
-    <string name="settings_tvbus_summary">Экспериментальная функция. При воспроизведении движок связывается с посредником канала, обычно по незашифрованному HTTP, и с пирами по TCP и UDP. Они видят ваш публичный IP-адрес. При включённой раздаче вы также отправляете данные.</string>
+    <string name="settings_tvbus_summary">При воспроизведении движок связывается с посредником канала, обычно по незашифрованному HTTP, и с пирами по TCP и UDP. Они видят ваш публичный IP-адрес. При включённой раздаче вы также отправляете данные.</string>
     <string name="tvbus_version">Для TVBus нужен движок v%1$s или новее.</string>
     <string name="tvbus_local_off">Включите TVBus в настройках локального движка и перезапустите его.</string>
     <string name="tvbus_unavailable">TVBus отключён или не поддерживается этим движком.</string>
@@ -313,13 +313,13 @@
     <string name="settings_section_playback">Воспроизведение</string>
     <string name="settings_startup_buffer">Начальный буфер</string>
     <string name="settings_startup_buffer_summary">%1$s. Сколько видео движок накапливает перед началом трансляции. Больший буфер запускается медленнее, но реже прерывается.</string>
-    <string name="settings_startup_buffer_smooth">Плавно (30 с, по умолчанию)</string>
+    <string name="settings_startup_buffer_smooth">Плавно (по умолчанию)</string>
     <string name="settings_startup_buffer_balanced">Сбалансированно (15 с)</string>
     <string name="settings_startup_buffer_fast">Быстро (5 с)</string>
     <string name="settings_startup_buffer_off">Выкл.</string>
     <string name="settings_hls_start">Запуск HLS</string>
     <string name="settings_hls_start_summary">%1$s. Сколько сегментов должно быть готово, прежде чем HLS-плеер получит плейлист. Влияет только на Открыть как HLS.</string>
-    <string name="settings_hls_start_default">По умолчанию (6 сегментов по 5 с)</string>
+    <string name="settings_hls_start_default">По умолчанию</string>
     <string name="settings_hls_start_fast">Быстро (2 сегмента по 4 с)</string>
     <string name="settings_catalog_fallback">Резервный поиск вне каталога</string>
     <string name="settings_catalog_fallback_summary">Если каталог не может найти идентификатор контента, запросить сведения о нём у пиров. Нужно, чтобы смотреть трансляцию Outpace, запущенную на другом устройстве.</string>

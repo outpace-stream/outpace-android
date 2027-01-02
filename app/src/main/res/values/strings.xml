@@ -241,7 +241,7 @@
     <string name="recent_menu_play">Play</string>
     <string name="recent_menu_share_link">Share link</string>
     <string name="settings_tvbus">Enable TVBus</string>
-    <string name="settings_tvbus_summary">Experimental. Playing a channel contacts its broker, usually over plain HTTP, and peers over TCP and UDP. They see your public IP address. With seeding on, you also upload.</string>
+    <string name="settings_tvbus_summary">Playing a channel contacts its broker, usually over plain HTTP, and peers over TCP and UDP. They see your public IP address. With seeding on, you also upload.</string>
     <string name="tvbus_version">TVBus needs engine v%1$s or newer.</string>
     <string name="tvbus_local_off">Enable TVBus in local engine settings and restart the engine.</string>
     <string name="tvbus_unavailable">TVBus is off or unsupported on this engine.</string>
@@ -304,13 +304,13 @@
     <string name="settings_section_playback">Playback</string>
     <string name="settings_startup_buffer">Startup buffer</string>
     <string name="settings_startup_buffer_summary">%1$s. How much video the engine collects before a stream starts. More buffer starts slower but stutters less.</string>
-    <string name="settings_startup_buffer_smooth">Smooth (30 s, default)</string>
+    <string name="settings_startup_buffer_smooth">Smooth (default)</string>
     <string name="settings_startup_buffer_balanced">Balanced (15 s)</string>
     <string name="settings_startup_buffer_fast">Fast (5 s)</string>
     <string name="settings_startup_buffer_off">Off</string>
     <string name="settings_hls_start">HLS start</string>
     <string name="settings_hls_start_summary">%1$s. How many segments are ready before an HLS player gets the playlist. Only affects Open HLS.</string>
-    <string name="settings_hls_start_default">Default (6 segments of 5 s)</string>
+    <string name="settings_hls_start_default">Default</string>
     <string name="settings_hls_start_fast">Fast (2 segments of 4 s)</string>
     <string name="settings_catalog_fallback">Catalog fallback</string>
     <string name="settings_catalog_fallback_summary">If the catalog can\'t resolve a content id, ask peers for its details. Needed to play an Outpace broadcast started on another device.</string>

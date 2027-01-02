@@ -234,7 +234,7 @@
     <string name="recent_menu_play">Oynat</string>
     <string name="recent_menu_share_link">Bağlantıyı paylaş</string>
     <string name="settings_tvbus">TVBus özelliğini etkinleştir</string>
-    <string name="settings_tvbus_summary">Deneysel. Kanal oynatılırken aracı sunucuya genellikle şifresiz HTTP üzerinden, eşlere ise TCP ve UDP üzerinden bağlanılır. Bunlar genel IP adresinizi görür. Paylaşım açıkken veri de yüklersiniz.</string>
+    <string name="settings_tvbus_summary">Kanal oynatılırken aracı sunucuya genellikle şifresiz HTTP üzerinden, eşlere ise TCP ve UDP üzerinden bağlanılır. Bunlar genel IP adresinizi görür. Paylaşım açıkken veri de yüklersiniz.</string>
     <string name="tvbus_version">TVBus için v%1$s veya daha yeni bir motor gerekir.</string>
     <string name="tvbus_local_off">Yerel motor ayarlarında TVBus özelliğini etkinleştirip motoru yeniden başlatın.</string>
     <string name="tvbus_unavailable">Bu motorda TVBus kapalı veya desteklenmiyor.</string>
@@ -297,13 +297,13 @@
     <string name="settings_section_playback">Oynatma</string>
     <string name="settings_startup_buffer">Başlangıç arabelleği</string>
     <string name="settings_startup_buffer_summary">%1$s. Motorun bir yayın başlamadan önce ne kadar video topladığı. Daha fazla arabellek daha geç başlar ama daha az takılır.</string>
-    <string name="settings_startup_buffer_smooth">Akıcı (30 sn, varsayılan)</string>
+    <string name="settings_startup_buffer_smooth">Akıcı (varsayılan)</string>
     <string name="settings_startup_buffer_balanced">Dengeli (15 sn)</string>
     <string name="settings_startup_buffer_fast">Hızlı (5 sn)</string>
     <string name="settings_startup_buffer_off">Kapalı</string>
     <string name="settings_hls_start">HLS başlangıcı</string>
     <string name="settings_hls_start_summary">%1$s. Bir HLS oynatıcı çalma listesini almadan önce kaç segmentin hazır olduğu. Yalnızca HLS olarak açmayı etkiler.</string>
-    <string name="settings_hls_start_default">Varsayılan (5 sn\'lik 6 segment)</string>
+    <string name="settings_hls_start_default">Varsayılan</string>
     <string name="settings_hls_start_fast">Hızlı (4 sn\'lik 2 segment)</string>
     <string name="settings_catalog_fallback">Katalog yedeği</string>
     <string name="settings_catalog_fallback_summary">Katalog bir içerik kimliğini çözemezse ayrıntılarını eşlerden iste. Başka bir cihazda başlatılan bir Outpace yayınını oynatmak için gereklidir.</string>

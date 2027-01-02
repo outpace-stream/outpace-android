@@ -262,7 +262,7 @@
     <string name="recent_menu_play">تشغيل</string>
     <string name="recent_menu_share_link">مشاركة الرابط</string>
     <string name="settings_tvbus">تفعيل TVBus</string>
-    <string name="settings_tvbus_summary">ميزة تجريبية. عند تشغيل قناة يتصل المحرك بوسيطها عادةً عبر HTTP غير مشفر، وبالأقران عبر TCP وUDP. يرون عنوان IP العام لجهازك. عند تفعيل المشاركة، ترفع البيانات أيضًا.</string>
+    <string name="settings_tvbus_summary">عند تشغيل قناة يتصل المحرك بوسيطها عادةً عبر HTTP غير مشفر، وبالأقران عبر TCP وUDP. يرون عنوان IP العام لجهازك. عند تفعيل المشاركة، ترفع البيانات أيضًا.</string>
     <string name="tvbus_version">يتطلب TVBus إصدار المحرك v%1$s أو أحدث.</string>
     <string name="tvbus_local_off">فعّل TVBus في إعدادات المحرك المحلي ثم أعد تشغيل المحرك.</string>
     <string name="tvbus_unavailable">TVBus معطّل أو غير مدعوم في هذا المحرك.</string>
@@ -329,13 +329,13 @@
     <string name="settings_section_playback">التشغيل</string>
     <string name="settings_startup_buffer">مخزن بدء التشغيل</string>
     <string name="settings_startup_buffer_summary">%1$s. مقدار الفيديو الذي يجمعه المحرك قبل بدء البث. المخزن الأكبر يبدأ أبطأ لكنه يتقطع أقل.</string>
-    <string name="settings_startup_buffer_smooth">سلس (30 ث، افتراضي)</string>
+    <string name="settings_startup_buffer_smooth">سلس (افتراضي)</string>
     <string name="settings_startup_buffer_balanced">متوازن (15 ث)</string>
     <string name="settings_startup_buffer_fast">سريع (5 ث)</string>
     <string name="settings_startup_buffer_off">متوقف</string>
     <string name="settings_hls_start">بدء HLS</string>
     <string name="settings_hls_start_summary">%1$s. عدد المقاطع الجاهزة قبل أن يحصل مشغّل HLS على قائمة التشغيل. يؤثر في فتح HLS فقط.</string>
-    <string name="settings_hls_start_default">افتراضي (6 مقاطع من 5 ث)</string>
+    <string name="settings_hls_start_default">افتراضي</string>
     <string name="settings_hls_start_fast">سريع (مقطعان من 4 ث)</string>
     <string name="settings_catalog_fallback">الرجوع إلى النظراء عند فشل الفهرس</string>
     <string name="settings_catalog_fallback_summary">إذا تعذّر على الفهرس تحليل معرّف محتوى، يُطلب من النظراء تفاصيله. مطلوب لتشغيل بث Outpace بدأ على جهاز آخر.</string>

@@ -218,7 +218,7 @@ Each maps to an existing variable; see `docs/wiki/Environment-Variables.md` for 
 | AceStream-compatible API | `OUTPACE_ACE_COMPAT` | on (stored as `ace_compat_v2`, so the old stored default does not carry over) |
 | Channel lists | `OUTPACE_ENABLE_LISTS=1` | off |
 | Stream search | `OUTPACE_COMPAT_ACESTREAM_SERVICES` | off |
-| Enable TVBus (experimental) | `OUTPACE_ENABLE_TVBUS=1` on supported local versions | off |
+| Enable TVBus | `OUTPACE_ENABLE_TVBUS=1` on supported local versions | off |
 | AceStream identity | `OUTPACE_ACESTREAM_IDENTITY` (engine 1.1.0 and later, hidden below) | off, variable omitted |
 | Cast to TVs (DLNA) | `OUTPACE_ENABLE_CAST` (engine 1.2.0+, needs LAN access) | off |
 | Start on boot | app only | on for TV, off for phone |

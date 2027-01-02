@@ -270,8 +270,8 @@ The app plays live streams. VOD content ids are not handled yet.
 
 ## TVBus
 
-[TVBus](https://github.com/outpace-stream/outpace-engine/wiki/TVBus) is experimental and off by
-default. Only public, unencrypted channels work. It needs engine v1.8.0 or newer.
+[TVBus](https://github.com/outpace-stream/outpace-engine/wiki/TVBus) is a second
+peer-to-peer network, off by default. Only public, unencrypted channels work. It needs engine v1.8.0 or newer.
 
 - **Local engine.** Go to **Settings > Local engine > Peers**, turn on
   **Enable TVBus** and restart the engine. The switch appears with engine v1.8.0 and later.
@@ -333,7 +333,7 @@ are IPv4 only, like the engine.
 
 ## Channel lists
 
-Use a build of the engine with the [lists API](https://github.com/outpace-stream/outpace-engine/pull/925).
+[Channel lists](https://github.com/outpace-stream/outpace-engine/wiki/Channel-Lists) need engine v1.9.0 or newer.
 For this device, turn on **Channel lists** in Settings and restart the engine. A remote engine
 needs `OUTPACE_ENABLE_LISTS=1` on its host. Keep API access restricted to trusted devices.
 Anyone with access can change the lists. Public stream search can stay off.
@@ -359,7 +359,8 @@ own setting.
 Type a name and press **Search** (or the keyboard's search key). The app starts the engine if
 needed. Under **Sources**, tick the places to search. AceStream is the only one engines have today.
 All of them are ticked at first, except those turned off on the engine, which cannot be picked. The
-app remembers your choice for each engine, and at least one stays ticked. Choosing sources needs engine v1.9.0 or newer; older engines always search AceStream.
+app remembers your choice for each engine, and at least one stays ticked. Choosing sources needs engine
+v1.9.0 or newer; older engines always search AceStream.
 
 Results are grouped by channel, name the source that found them, and show categories, languages and availability where the
 index has them. Each stream has a **Play** button; long press it to copy the stream id. **Load more
@@ -419,8 +420,8 @@ default. **Start on boot** and **Stop when idle** are further down Settings, und
 
 | Setting | Default | What it sets |
 | --- | --- | --- |
-| Startup buffer | Smooth (30 s) | [`OUTPACE_PREBUFFER_MS`](https://github.com/outpace-stream/outpace-engine/wiki/Configuration#playback-and-startup-buffering): Balanced sets `15000`, Fast `5000`, Off `0`. Smooth leaves the engine default. A shorter buffer starts sooner and stutters more on weak swarms. |
-| HLS start | Default | [`OUTPACE_HLS_STARTUP_SEGMENTS`](https://github.com/outpace-stream/outpace-engine/wiki/HLS-Output) and `OUTPACE_HLS_SEGMENT_DURATION_MS`: Fast sets `2` segments of `4000` ms, the engine's fast-start profile. Affects **Open HLS** only. Segments still cut on keyframes, so streams with long keyframe intervals gain less. |
+| Startup buffer | Smooth | [`OUTPACE_PREBUFFER_MS`](https://github.com/outpace-stream/outpace-engine/wiki/Configuration#playback-and-startup-buffering): Balanced sets `15000`, Fast `5000`, Off `0`. Smooth leaves the engine default: 20 seconds from engine v1.9.0, 30 before. From v1.9.0 the engine also starts after 5 seconds of waiting, full or not. A shorter buffer starts sooner and stutters more on weak swarms. |
+| HLS start | Default | [`OUTPACE_HLS_STARTUP_SEGMENTS`](https://github.com/outpace-stream/outpace-engine/wiki/HLS-Output) and `OUTPACE_HLS_SEGMENT_DURATION_MS`: Fast sets `2` segments of `4000` ms, the engine's fast-start profile. Default leaves the engine's own: three segments from engine v1.9.0, six before, 5 seconds each. Affects **Open HLS** only. Segments still cut on keyframes, so streams with long keyframe intervals gain less. |
 | Catalog fallback | Off | [`OUTPACE_BEP9_CONTENT_ID_FALLBACK`](https://github.com/outpace-stream/outpace-engine/wiki/Configuration#discovery-trackers-and-resolution): when the catalog can't resolve a content id, ask peers for its details. Needed to play an Outpace broadcast started on another device. |
 | Low-memory mode | Off | Keeps seeding pieces in the app's cache directory instead of RAM ([`OUTPACE_CACHE_TYPE`](https://github.com/outpace-stream/outpace-engine/wiki/Configuration#storage-and-cache)`=disk`) and lowers `OUTPACE_SEED_STORE_BYTES` and `OUTPACE_PREBUFFER_BYTES` to 32 MiB and `OUTPACE_SESSION_BUFFER` to `64`. On high-bitrate streams the 32 MiB cap releases playback before the startup buffer target. |
 | Allow LAN access | Off | [`OUTPACE_BIND`](https://github.com/outpace-stream/outpace-engine/wiki/Environment-Variables) to `0.0.0.0:<port>` instead of `127.0.0.1:<port>`. Use it only on a trusted network. |

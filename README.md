@@ -64,12 +64,16 @@ flowchart LR
   open `http://localhost:6878/ace/getstream?id=…` hand their streams to it. On Android 12 and
   newer, the same link with `127.0.0.1` may open in a browser or player instead of offering
   Outpace; see the [user guide](docs/Android-App.md#playing-a-stream).
-- **Experimental TVBus playback.** Open, share or paste a `tvbus://` link for a public channel.
+- **TVBus playback.** Open, share or paste a `tvbus://` link for a public channel.
   TVBus is off by default and needs [engine v1.8.0 or newer](docs/Android-App.md#tvbus).
 - **Shows how a start is going.** "Looking up the stream", "Finding peers (3)", "Buffering",
   then a clear reason if it fails, such as no peers or protected content.
 - **Search by name.** Optional [stream search](https://github.com/outpace-stream/outpace-engine/wiki/Stream-Search)
-  with results grouped by channel. Off until you turn it on.
+  with results grouped by channel. Off until you turn it on. With engine v1.9.0 or newer you pick
+  which sources to search, and each result says where it came from.
+- **Channel lists.** Import an M3U, W3U, CSV or text list from a URL, a file or pasted text, browse
+  and search its channels, and copy the playlist address for other apps. Needs engine v1.9.0 or
+  newer and is off until you [turn it on](docs/Android-App.md#channel-lists).
 - **Play on TV.** Send a live stream to a DLNA/UPnP smart TV or receiver with no app on the TV
   (engine v1.2.0 or newer).
 - **Built for the couch, too.** Every screen works with a D-pad. On TVs, tablets and landscape
@@ -92,7 +96,7 @@ flowchart LR
 | --- | --- |
 | Android | 5.0 (Lollipop) or newer, phones, tablets, Android TV and Google TV |
 | Processor | 64-bit ARM (`arm64-v8a`), 32-bit ARM (`armeabi-v7a`) or x86_64 (emulators, ChromeOS, Intel and AMD TV boxes). Many TV boxes run 32-bit Android on a 64-bit chip; the app picks the matching engine build. 32-bit x86 is not supported. |
-| Engine | Outpace v1.0.0 or newer on 64-bit ARM, v1.0.2 or newer on 32-bit ARM, v1.2.1 or newer on x86_64. Search, Play on TV, the proxy, camouflage, the descriptor relay and TVBus need newer engines; the app shows each setting only when the selected engine supports it. |
+| Engine | Outpace v1.0.0 or newer on 64-bit ARM, v1.0.2 or newer on 32-bit ARM, v1.2.1 or newer on x86_64. Search, Play on TV, the proxy, camouflage, the descriptor relay, TVBus and channel lists need newer engines. The [user guide](docs/Android-App.md) says which version each one needs. |
 | Player | Any video player app, for example VLC. |
 
 ## Install
