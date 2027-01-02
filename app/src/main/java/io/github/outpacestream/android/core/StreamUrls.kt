@@ -15,7 +15,15 @@ object StreamUrls {
     /** One stream's `/status`; `id` is the engine's selector as `/streams` lists it. */
     fun status(e: Endpoint, network: String, id: String): String = "${streams(e)}/${segment(network)}/${segment(id)}/status"
 
-    /** The engine's opt-in stream-name search, `GET /search`. */
+    /** The places the engine can search (from v1.9.0). */
+    fun searchSources(e: Endpoint): String = "${e.base}/search/sources"
+
+    /** One merged page from [sources] (from v1.9.0); [cursor] continues an earlier page. */
+    fun searchStreams(e: Endpoint, query: String, sources: List<String>, limit: Int, cursor: String?): String =
+        "${e.base}/search/streams?query=${segment(query)}&sources=${segment(sources.joinToString(","))}&limit=$limit" +
+            if (cursor == null) "" else "&cursor=${segment(cursor)}"
+
+    /** The older, AceStream-only `GET /search`. */
     fun search(e: Endpoint, query: String, page: Int, pageSize: Int): String =
         "${e.base}/search?query=${segment(query)}&page=$page&page_size=$pageSize"
 

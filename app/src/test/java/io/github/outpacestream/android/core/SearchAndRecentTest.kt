@@ -37,8 +37,8 @@ class SearchAndRecentTest {
                "bitrate":1234,"availability":0.5,"languages":["eng"],"countries":["xx"],"disabled":false},
               {"infohash":"not-hex","name":"Dropped"}]},
             {"name":"Empty Group","items":[]}]},"error":null}"""
-        val page = SearchJson.parse(json)
-        assertEquals(3, page.total)
+        val page = SearchJson.parseLegacy(json, 0, 2)
+        assertEquals("1", page.next)
         assertEquals(1, page.groups.size)
         val g = page.groups.single()
         assertEquals("Synthetic Channel", g.name)
@@ -52,23 +52,23 @@ class SearchAndRecentTest {
         assertFalse(item.disabled)
     }
 
-    @Test fun rawGroupCountSurvivesFiltering() {
+    @Test fun fullLegacyPageHasMoreAfterFiltering() {
         val json = """{"result":{"total":30,"results":[
             {"name":"Synthetic A","items":[{"infohash":"$id"}]},
             {"name":"Synthetic B","items":[{"infohash":"not-hex"}]}]},"error":null}"""
-        val page = SearchJson.parse(json)
+        val page = SearchJson.parseLegacy(json, 0, 2)
         assertEquals(1, page.groups.size)
-        assertEquals(2, page.rawGroups)
+        assertEquals("1", page.next)
+        assertNull(SearchJson.parseLegacy(json, 14, 2).next)
     }
 
     @Test fun parsesEmptySearch() {
-        val page = SearchJson.parse("""{"result":{"total":0,"results":[]},"error":null}""")
-        assertEquals(0, page.total)
+        val page = SearchJson.parseLegacy("""{"result":{"total":0,"results":[]},"error":null}""", 0, 10)
         assertTrue(page.groups.isEmpty())
     }
 
     @Test fun searchOptionalFieldsMissing() {
-        val page = SearchJson.parse("""{"result":{"total":1,"results":[{"items":[{"infohash":"$id","disabled":true}]}]}}""")
+        val page = SearchJson.parseLegacy("""{"result":{"total":1,"results":[{"items":[{"infohash":"$id","disabled":true}]}]}}""", 0, 10)
         val item = page.groups.single().items.single()
         assertNull(item.bitrate)
         assertNull(item.availability)
@@ -78,7 +78,52 @@ class SearchAndRecentTest {
 
     @Test(expected = IllegalArgumentException::class)
     fun searchErrorEnvelopeThrows() {
-        SearchJson.parse("""{"result":null,"error":"search_timeout"}""")
+        SearchJson.parseLegacy("""{"result":null,"error":"search_timeout"}""", 0, 10)
+    }
+
+    @Test fun mergedPageKeepsSourcesAndGroups() {
+        val tv = "12R813tVL89596Gs7ZZzu69PJGfA1ayFy9S9nbRBXKtr5iJpZGo"
+        val page = SearchJson.parse(
+            """{"results":[
+            {"source":"a","network":"ace","id":"ih:$id","name":"One HD","group":"One"},
+            {"source":"a","network":"ace","id":"ih:$id","name":"One SD","group":"One"},
+            {"source":"b","network":"tvbus","id":"$tv","name":"Two","group":null},
+            {"source":"b","network":"tvbus","id":"$tv","name":"Three","group":null},
+            {"source":"b","network":"future","id":"x","name":"Unplayable"},
+            {"source":"b","network":"ace","id":"ih:$id","name":"One","group":"One"}],
+            "sources":[{"id":"a","name":"A","error":null},{"id":"b","name":"B","error":null},
+            {"id":"c","name":"C","error":"search_rate_limited","retry_after":30}],"next":"abc"}""",
+        )
+        assertEquals(listOf("One" to 2, "Two" to 1, "Three" to 1, "One" to 1), page.groups.map { it.name to it.items.size })
+        assertEquals(listOf("A", "B", "B", "B"), page.groups.map { it.source })
+        assertEquals(StreamRef.Kind.TvBus, page.groups[1].items.single().ref.kind)
+        assertEquals(listOf(FailedSource("C", SearchFailure.RateLimited)), page.failed)
+        assertEquals("abc", page.next)
+    }
+
+    @Test fun sourcesKeepOneSelected() {
+        val sources = SearchJson.parseSources(
+            """{"sources":[{"id":"a","name":"A","enabled":true},{"id":"b","enabled":true},{"id":"c","name":"C","enabled":false}]}""",
+        )
+        assertEquals("b", sources.list[1].name)
+        assertEquals(listOf("a", "b"), sources.selected(emptySet()))
+        assertEquals(listOf("b"), sources.selected(setOf("a")))
+        assertEquals(listOf("a", "b"), sources.selected(setOf("a", "b")))
+        assertEquals(listOf("acestream"), SearchSources.LEGACY.selected(emptySet()))
+    }
+
+    @Test fun savedChoiceOutlivesASourceThatIsOffOrGone() {
+        val sources = SearchJson.parseSources(
+            """{"sources":[{"id":"a","enabled":true},{"id":"b","enabled":true},{"id":"off","enabled":false}]}""",
+        )
+        assertEquals(setOf("off", "gone", "a"), sources.skipping(listOf("b"), setOf("off", "gone")))
+        assertEquals(setOf("off"), sources.skipping(listOf("a", "b"), setOf("a", "off")))
+    }
+
+    @Test fun refusedSearchSaysWhy() {
+        assertEquals(SearchFailure.Unavailable, SearchJson.failure("""{"error":{"code":"search_disabled"}}"""))
+        assertEquals(SearchFailure.Invalid, SearchJson.failure("""{"error":{"code":"search_invalid_query"}}"""))
+        assertEquals(SearchFailure.Other, SearchJson.failure("not json"))
     }
 
     @Test fun failureFromStatus() {

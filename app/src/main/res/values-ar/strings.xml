@@ -290,7 +290,10 @@
         <item quantity="many">%d نتيجة</item>
         <item quantity="other">%d نتيجة</item>
     </plurals>
-    <string name="search_count_more">%1$s، يُعرض %2$d</string>
+    <string name="search_sources">المصادر</string>
+    <string name="search_source_off">%1$s (متوقف)</string>
+    <string name="search_source_last">يجب أن يبقى مصدر واحد على الأقل محددًا.</string>
+    <string name="search_source_failed">%1$s: %2$s</string>
     <string name="search_empty">لا توجد نتائج لـ «%1$s».</string>
     <string name="search_disabled_badge">موسوم كمعطّل</string>
     <string name="search_availability">متاح بنسبة %1$d%%</string>

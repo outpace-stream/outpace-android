@@ -6,6 +6,9 @@
     <TextView android:id="@+id/group_name" style="@style/Text.Headline" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp"
         android:textSize="17sp" android:maxLines="2" android:ellipsize="end" />
+    <TextView android:id="@+id/source" style="@style/Text.Muted" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp"
+        android:layout_marginTop="2dp" android:maxLines="1" android:ellipsize="end" />
     <LinearLayout android:id="@+id/items" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:layout_marginTop="4dp" />
 </LinearLayout>

@@ -397,8 +397,11 @@ JVM tests.
 
 ### 9. Stream search
 
-- The **Search** tab sends a name to the engine's `GET /search` (engine v1.0.0 and later), which
-  is off unless `OUTPACE_COMPAT_ACESTREAM_SERVICES` is set. The app's **Stream search** setting
+- The **Search** tab asks the engine for its search sources (`GET /search/sources`) and sends a name
+  to the ticked ones (`GET /search/streams`), which return one merged page. Engines before v1.9.0
+  answer `404` and get the older `GET /search` instead, shown as the single source AceStream.
+  The source picker is always visible, and the sources turned off are kept per engine.
+- AceStream search needs engine v1.0.0 or later and is off unless `OUTPACE_COMPAT_ACESTREAM_SERVICES` is set. The app's **Stream search** setting
   sets it; it is off by default because queries and the device's IP address go to AceStream's
   public index over plain HTTP. The tab and the setting both say so.
 - Before any request the tab checks local facts and explains what blocks a search: no engine,
@@ -408,10 +411,12 @@ JVM tests.
   engine start. Pages hold 10 groups, the engine default, because a page over 200 streams fails
   with `502`. **Load more results** fetches the next one.
 - Results are grouped by channel. Each stream has a **Play** button that opens the play hand-off
-  with its `ih:<infohash>` selector; long press copies the infohash. The engine plays it only if it
+  with the network and id the engine returned; long press copies the id. The engine plays it only if it
   finds a verified descriptor, otherwise the player sees `422`.
 - The last 8 queries are kept on the device as chips, for TV remotes.
-- HTTP errors map to short messages: `429` cooling down, `503` busy, `502` index failure, `504`
+- Each group shows its source. A source that fails is named in the status line next to the results
+  of the others, and **Load more results** tries it again.
+- On the older route, HTTP errors map to short messages: `429` cooling down, `503` busy, `502` index failure, `504`
   timeout, `400` invalid text, `404` search not enabled on the running engine.
 
 ### 10. App updates

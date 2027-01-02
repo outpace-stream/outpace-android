@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -23,6 +24,7 @@ import io.github.outpacestream.android.core.SearchGroup
 import io.github.outpacestream.android.core.SearchItem
 import io.github.outpacestream.android.core.SearchJson
 import io.github.outpacestream.android.core.SearchPage
+import io.github.outpacestream.android.core.SearchSources
 import io.github.outpacestream.android.core.StreamUrls
 import io.github.outpacestream.android.engine.EngineController
 import io.github.outpacestream.android.engine.EngineSelection
@@ -33,8 +35,9 @@ import io.github.outpacestream.android.net.HttpStatusException
 import kotlin.math.roundToInt
 
 /**
- * Stream-name search through the engine's opt-in `GET /search`. Results carry infohashes, and
- * each one has a Play button that hands it to [PlayActivity] as an explicit `ih:` selector.
+ * Stream-name search through the engine, over the sources the user picks. Every result says which
+ * source found it, and has a Play button that hands the stream to [PlayActivity]. Engines before
+ * v1.9.0 have only `GET /search`, shown as the single source AceStream.
  */
 class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent, R.layout.screen_search) {
     private val scroll = find<ScrollView>(R.id.search_scroll)
@@ -51,13 +54,21 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
     private val queries = find<LinearLayout>(R.id.queries)
     private val results = find<LinearLayout>(R.id.results)
     private val more = find<Button>(R.id.more)
+    private val sourceRow = find<LinearLayout>(R.id.sources)
 
     private var shownQuery: String? = null
-    private var nextPage = 0
-    private var total = 0
+    private var nextCursor: String? = null
     private var groupsShown = 0
-    private var groupsSeen = 0
+
+    /** What the shown search asked; its next pages ask the same. */
+    private var asked: Asked? = null
     private var inFlight = false
+
+    private class Asked(val sources: List<String>, val legacy: Boolean)
+
+    /** What [sourcesEngine] can search. Until it has answered, AceStream is assumed. */
+    private var sources = SearchSources.LEGACY
+    private var sourcesEngine: SearchEngine? = null
 
     /** Bumped per request, so a late answer for an older query is dropped. */
     private var generation = 0
@@ -68,7 +79,7 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
      */
     private data class SearchEngine(val choice: EngineChoice?, val endpoint: Endpoint?)
 
-    /** The engine the shown results and [nextPage] came from; results never mix two engines. */
+    /** The engine the shown results and [nextCursor] came from; results never mix two engines. */
     private var resultsEngine: SearchEngine? = null
 
     private fun searchEngine(): SearchEngine {
@@ -93,9 +104,68 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
 
     override fun render() {
         dropIfEngineChanged()
+        loadSources()
+        renderSources()
         renderNotice()
         renderQueries()
         searchButton.isEnabled = !inFlight
+    }
+
+    /** The preferences key of an engine: the choice of sources outlives a local version change. */
+    private fun sourcesKey(): String = when (val c = EngineSelection.current(host)) {
+        is EngineChoice.Remote -> "remote:${c.id}"
+        else -> "local"
+    }
+
+    /** Asks a running engine once what it can search; a search asks again. */
+    private fun loadSources() {
+        val engine = searchEngine()
+        val running = EngineController.state == EngineState.Running
+        if (running && sourcesEngine == engine) return
+        // A stopped engine may come back with other settings.
+        sources = SearchSources.LEGACY
+        sourcesEngine = null
+        if (!running) return
+        val endpoint = EngineController.endpointFor(host) ?: return
+        if (engine.endpoint != null && endpoint != engine.endpoint) return
+        sourcesEngine = engine
+        searchExecutor.execute {
+            val found = try {
+                fetchSources(endpoint)
+            } catch (_: Exception) {
+                return@execute
+            }
+            host.onMain { showSources(engine, found) }
+        }
+    }
+
+    private fun showSources(engine: SearchEngine?, found: SearchSources) {
+        if (searchEngine() != engine) return
+        sourcesEngine = engine
+        sources = found
+        renderSources()
+    }
+
+    private fun renderSources() {
+        val key = sourcesKey()
+        val selected = sources.selected(prefs.skippedSources(key))
+        sourceRow.syncRows(sources.list, { it }, { CheckBox(host).apply { minHeight = host.dp(48) } }) { view, source ->
+            val box = view as CheckBox
+            box.text = if (source.enabled) source.name else host.getString(R.string.search_source_off, source.name)
+            box.isEnabled = source.enabled
+            box.isChecked = source.id in selected
+            box.setOnClickListener { toggle(key, source.id) }
+        }
+    }
+
+    private fun toggle(key: String, id: String) {
+        val skipped = prefs.skippedSources(key)
+        val selected = sources.selected(skipped)
+        val next = if (id in selected) selected - id else selected + id
+        // The box stays focusable on a TV, so the last one is refused here instead of disabled.
+        if (next.isEmpty()) host.toast(host.getString(R.string.search_source_last))
+        else prefs.setSkippedSources(key, sources.skipping(next, skipped))
+        renderSources()
     }
 
     private sealed interface Block {
@@ -178,13 +248,12 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
         }
         prefs.recentQueries = RecentList.addQuery(prefs.recentQueries, q)
         shownQuery = q
-        nextPage = 0
-        total = 0
+        nextCursor = null
         groupsShown = 0
-        groupsSeen = 0
+        asked = null
         results.removeAllViews()
         more.visibility = View.GONE
-        run(q, 0, searchEngine())
+        run(q, null, searchEngine())
     }
 
     /**
@@ -201,7 +270,7 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
         more.visibility = View.GONE
         results.removeAllViews()
         shownQuery = null
-        nextPage = 0
+        nextCursor = null
         resultsEngine = null
         status.visibility = View.VISIBLE
         status.setText(R.string.search_engine_changed)
@@ -215,10 +284,10 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
             noticeAction.requestFocus()
             return
         }
-        run(q, nextPage, resultsEngine)
+        run(q, nextCursor ?: return, resultsEngine)
     }
 
-    private fun run(q: String, page: Int, engine: SearchEngine?) {
+    private fun run(q: String, cursor: String?, engine: SearchEngine?) {
         if (inFlight) return
         inFlight = true
         resultsEngine = engine
@@ -228,8 +297,10 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
         status.setText(R.string.search_searching)
         more.isEnabled = false
         render()
+        val skipped = prefs.skippedSources(sourcesKey())
+        val before = asked.takeIf { cursor != null }
         searchExecutor.execute {
-            val outcome = fetch(q, page, engine)
+            val outcome = fetch(q, cursor, engine, before, skipped)
             host.onMain {
                 if (gen != generation) return@onMain
                 if (searchEngine() != engine) return@onMain dropIfEngineChanged()
@@ -237,7 +308,10 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
                 progress.visibility = View.GONE
                 more.isEnabled = true
                 when (outcome) {
-                    is Outcome.Page -> showPage(q, page, outcome.page)
+                    is Outcome.Page -> {
+                        asked = outcome.asked
+                        showPage(q, cursor != null, outcome.page)
+                    }
                     is Outcome.Failed -> status.text = outcome.message
                 }
                 render()
@@ -246,12 +320,25 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
     }
 
     private sealed interface Outcome {
-        data class Page(val page: SearchPage) : Outcome
+        class Page(val asked: Asked, val page: SearchPage) : Outcome
         data class Failed(val message: String) : Outcome
     }
 
-    /** Runs on [searchExecutor]: starts the engine if needed, then asks it for one page. */
-    private fun fetch(q: String, page: Int, engine: SearchEngine?): Outcome {
+    /** What the engine can search; an engine without the route gets [SearchSources.LEGACY]. */
+    private fun fetchSources(endpoint: Endpoint): SearchSources {
+        val r = Http.requestWithin("GET", StreamUrls.searchSources(endpoint), SOURCES_TIMEOUT_MS)
+        return when (r.code) {
+            in 200..299 -> SearchJson.parseSources(r.body)
+            404 -> SearchSources.LEGACY
+            else -> throw HttpStatusException(r.code, StreamUrls.searchSources(endpoint))
+        }
+    }
+
+    /**
+     * Runs on [searchExecutor]: starts the engine if needed, then asks it for one page. A first page
+     * ([before] is null) asks the engine's sources again and picks all but the [skipped] ones.
+     */
+    private fun fetch(q: String, cursor: String?, engine: SearchEngine?, before: Asked?, skipped: Set<String>): Outcome {
         // A request queued before a switch must not start, or wait for, the engine chosen since.
         val changed = Outcome.Failed(host.getString(R.string.search_engine_changed))
         if (searchEngine() != engine) return changed
@@ -276,12 +363,28 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
         // An address edit restarts the connection asynchronously; until it runs, the session still
         // answers at the old address, which is not the engine these results would be filed under.
         if (engine?.endpoint != null && endpoint != engine.endpoint) return changed
+        val unavailable = Outcome.Failed(
+            if (remote) host.getString(R.string.search_err_remote_off) else failureText(SearchFailure.Unavailable, null),
+        )
         return try {
-            Outcome.Page(SearchJson.parse(Http.get(StreamUrls.search(endpoint, q, page, PAGE_SIZE), readTimeout = READ_TIMEOUT_MS)))
+            val ask = before ?: fetchSources(endpoint).let {
+                host.onMain { showSources(engine, it) }
+                Asked(it.selected(skipped), it.legacy)
+            }
+            if (ask.sources.isEmpty()) return unavailable
+            if (ask.legacy) {
+                val page = cursor?.toIntOrNull() ?: 0
+                val body = Http.get(StreamUrls.search(endpoint, q, page, PAGE_SIZE), readTimeout = READ_TIMEOUT_MS)
+                return Outcome.Page(ask, SearchJson.parseLegacy(body, page, PAGE_SIZE))
+            }
+            val url = StreamUrls.searchStreams(endpoint, q, ask.sources, PAGE_SIZE, cursor)
+            val r = Http.requestWithin("GET", url, READ_TIMEOUT_MS, maxBytes = MAX_PAGE_BYTES)
+            if (r.code in 200..299) return Outcome.Page(ask, SearchJson.parse(r.body))
+            val failure = SearchJson.failure(r.body)
+            if (failure == SearchFailure.Unavailable) unavailable else Outcome.Failed(failureText(failure, "HTTP ${r.code}"))
         } catch (e: HttpStatusException) {
             val failure = SearchFailure.fromStatus(e.code)
-            if (remote && failure == SearchFailure.Unavailable) return Outcome.Failed(host.getString(R.string.search_err_remote_off))
-            Outcome.Failed(failureText(failure, e.message))
+            if (failure == SearchFailure.Unavailable) unavailable else Outcome.Failed(failureText(failure, e.message))
         } catch (e: Exception) {
             Outcome.Failed(failureText(SearchFailure.Other, e.message ?: e.javaClass.simpleName))
         }
@@ -297,28 +400,25 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
         SearchFailure.Other -> host.getString(R.string.search_err_other, detail.orEmpty())
     }
 
-    private fun showPage(q: String, page: Int, result: SearchPage) {
-        total = result.total
-        nextPage = page + 1
+    private fun showPage(q: String, isMore: Boolean, result: SearchPage) {
+        nextCursor = result.next
         val firstNew = results.childCount
         for (g in result.groups) results.addView(groupView(g))
         groupsShown += result.groups.size
-        // A full page from the engine means there may be more, even if some groups were dropped.
-        groupsSeen += result.rawGroups
-        val hasMore = result.rawGroups >= PAGE_SIZE && groupsSeen < total
-        more.visibility = if (hasMore) View.VISIBLE else View.GONE
-        status.text = when {
-            groupsShown == 0 -> host.getString(R.string.search_empty, q)
-            else -> {
-                val count = host.resources.getQuantityString(R.plurals.search_count, total, total)
-                if (hasMore) host.getString(R.string.search_count_more, count, groupsShown) else count
-            }
-        }
+        // A failed source keeps its place in the cursor, so the button also tries it again.
+        // A page with nothing playable can still have pages after it.
+        more.visibility = if (result.next != null) View.VISIBLE else View.GONE
+        val lines = result.failed.map {
+            host.getString(R.string.search_source_failed, it.name, failureText(it.failure, null))
+        }.toMutableList()
+        if (groupsShown > 0) lines += host.resources.getQuantityString(R.plurals.search_count, groupsShown, groupsShown)
+        else if (lines.isEmpty()) lines += host.getString(R.string.search_empty, q)
+        status.text = lines.joinToString("\n")
         // On a remote, land on the first new result instead of making the user walk down to it.
-        if (Device.isTv(host) || page > 0) {
+        if (Device.isTv(host) || isMore) {
             results.getChildAt(firstNew)?.findViewById<View>(R.id.play)?.let { first ->
                 first.requestFocus()
-                if (page > 0) scroll.post { scroll.smoothScrollTo(0, results.top + results.getChildAt(firstNew).top) }
+                if (isMore) scroll.post { scroll.smoothScrollTo(0, results.top + results.getChildAt(firstNew).top) }
             }
         }
     }
@@ -327,6 +427,7 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
         val inflater = LayoutInflater.from(host)
         val card = inflater.inflate(R.layout.item_search_group, results, false)
         card.findViewById<TextView>(R.id.group_name).text = g.name.ifEmpty { host.getString(R.string.untitled) }
+        card.findViewById<TextView>(R.id.source).text = g.source
         val items = card.findViewById<LinearLayout>(R.id.items)
         for (item in g.items) {
             val row = inflater.inflate(R.layout.item_search_result, items, false)
@@ -362,12 +463,18 @@ class SearchScreen(host: MainActivity, parent: ViewGroup) : Screen(host, parent,
 
     private companion object {
         /**
-         * Channels per page. The engine caps a page at 200 streams in total and answers 502 above
+         * Channels per source and page. The engine caps a page at 200 streams in total and answers 502 above
          * that, then cools down; its default of 10 keeps broad queries under the cap.
          */
         const val PAGE_SIZE = 10
 
-        /** The engine gives up on a search after ten seconds; leave room for its answer. */
+        /** The engine answers from memory. */
+        const val SOURCES_TIMEOUT_MS = 5_000
+
+        /** Several sources can share a page, each with up to 200 streams. */
+        const val MAX_PAGE_BYTES = 4 * 1024 * 1024
+
+        /** The engine gives up on a search after twelve seconds; leave room for its answer. */
         const val READ_TIMEOUT_MS = 15_000
     }
 }
